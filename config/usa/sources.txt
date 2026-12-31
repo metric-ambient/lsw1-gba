@@ -519,6 +519,7 @@ src/auto/sub_0800FE70.c sub_0800FE70
 src/auto/sub_0800FEB8.c sub_0800FEB8
 src/auto/sub_0800FF2C.c sub_0800FF2C
 src/auto/sub_0800FF4C.c sub_0800FF4C
+src/auto/sub_080109C4.c sub_080109C4
 src/auto/sub_08010D60.c sub_08010D60
 src/auto/sub_08010FC8.c sub_08010FC8
 src/auto/sub_08011008.c sub_08011008
