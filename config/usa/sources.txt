@@ -1755,6 +1755,7 @@ src/auto/sub_0803DEEC.c sub_0803DEEC
 src/auto/sub_0803DF20.c sub_0803DF20
 src/auto/sub_0803E018.c sub_0803E018
 src/auto/sub_0803E210.c sub_0803E210
+src/auto/sub_0803E4CC.c sub_0803E4CC
 src/auto/sub_0803E604.c sub_0803E604
 src/auto/sub_0803E6CC.c sub_0803E6CC
 src/auto/sub_0803E774.c sub_0803E774
