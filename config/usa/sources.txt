@@ -897,6 +897,7 @@ src/auto/sub_08019FD0.c sub_08019FD0
 src/auto/sub_0801A05C.c sub_0801A05C
 src/auto/sub_0801A0B8.c sub_0801A0B8
 src/auto/sub_0801A178.c sub_0801A178
+src/auto/sub_0801A210.c sub_0801A210
 src/auto/sub_0801A340.c sub_0801A340
 src/auto/sub_0801A370.c sub_0801A370
 src/auto/sub_0801A554.c sub_0801A554
