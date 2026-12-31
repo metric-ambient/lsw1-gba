@@ -575,6 +575,7 @@ src/auto/sub_08011528.c sub_08011528
 src/auto/sub_080115DC.c sub_080115DC
 src/auto/sub_08011644.c sub_08011644
 src/auto/sub_0801167C.c sub_0801167C
+src/auto/sub_080116BC.c sub_080116BC
 src/auto/sub_08011738.c sub_08011738
 src/auto/sub_0801177C.c sub_0801177C
 src/auto/sub_080117C0.c sub_080117C0
