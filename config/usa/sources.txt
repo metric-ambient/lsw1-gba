@@ -1117,6 +1117,7 @@ src/auto/sub_08023C84.c sub_08023C84
 src/auto/sub_08023CBC.c sub_08023CBC
 src/auto/sub_08023DFC.c sub_08023DFC
 src/auto/sub_08023F70.c sub_08023F70
+src/auto/sub_08023FBC.c sub_08023FBC
 src/auto/sub_0802481C.c sub_0802481C
 src/auto/sub_08024BFC.c sub_08024BFC
 src/auto/sub_08024CCC.c sub_08024CCC

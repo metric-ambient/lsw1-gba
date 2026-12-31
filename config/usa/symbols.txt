@@ -115,6 +115,7 @@
 0x030033E3 data  gUnknown_030033E3
 0x030033EB data  gUnknown_030033EB
 0x030033EC data  gUnknown_030033EC
+0x030033F0 data  gUnknown_030033F0
 0x0300340C data  gUnknown_0300340C
 0x03003424 data  gUnknown_03003424
 0x03003428 data  gUnknown_03003428
@@ -215,6 +216,7 @@
 0x030069F8 data  gUnknown_030069F8
 0x030069FC data  gUnknown_030069FC
 0x03006A00 data  gUnknown_03006A00
+0x03006A14 data  gUnknown_03006A14
 0x03006A1C data  gUnknown_03006A1C
 0x03006A2C data  gUnknown_03006A2C
 0x03006AD4 data  gUnknown_03006AD4
