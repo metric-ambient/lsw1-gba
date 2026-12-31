@@ -1021,6 +1021,7 @@ src/auto/sub_0801E194.c sub_0801E194
 src/auto/sub_0801E1EC.c sub_0801E1EC
 src/auto/sub_0801E224.c sub_0801E224
 src/auto/sub_0801E26C.c sub_0801E26C
+src/auto/sub_0801E2E0.c sub_0801E2E0
 src/auto/sub_0801E32C.c sub_0801E32C
 src/auto/sub_0801E34C.c sub_0801E34C
 src/auto/sub_0801E378.c sub_0801E378
