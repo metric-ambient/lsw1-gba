@@ -63,7 +63,11 @@ functions' `asm/code/<name>.s` from the link and links the C object at the first
   empty `.unplaced` assertion. The asm-only build links the same bytes as before.
 - `python tools/match.py check <name>` diffs one C function against the ROM. `python tools/match.py verify`
   builds, runs `tools/verify.py` and the source policy, and is the only proof. The judge
-  (`tools/judge.py`) masks relocated halfwords (calls, pool words). The workspace `diffcore.py` (referents) and
+  (`tools/judge.py`) masks relocated halfwords (calls, pool words). For a function with switch tables in ROM
+  data, `judge.py prepare` records the tables (`project.switch_tables`) and the object may also have a `.rodata`
+  section exactly that long, compared with the ROM at the tables' address. There, and in `.text`, a word
+  relocated against the object's own `.text` or `.rodata` (a case address, the table address) is resolved and
+  compared, not masked. The workspace `diffcore.py` (referents) and
   `precheck_syms.py` catch a wrong callee or data name before the link.
 
 ## Progress report (ByteMatch)

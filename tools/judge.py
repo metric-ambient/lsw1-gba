@@ -9,6 +9,9 @@ HEAD/branch, the target span and hashes of the build context (tools, config, hea
 `judge` refuses stale assignments, fake matches (tools/fakematch.py) and sources that need asm approval, compiles with
 project.compile_c (the build's exact commands and flags), checks the object holds exactly the assigned function, and
 compares its .text with the ROM span (literal-pool words and bl halves the object leaves to the linker are masked).
+A function whose switch tables are in ROM data (project.switch_tables, recorded by `prepare`) may also have a .rodata
+section; it is compared with the ROM at the tables' address, and every word that points into the object's own .text
+or .rodata must point at the same ROM address (docs/build.md).
 Every try is kept under JOB/attempts/<id>/ (record.json, candidate.c/.o/.s, target.bin, candidate.bin, byte-diff.json,
 object.json) and in JOB/missdb.sqlite; JOB/latest.json names the newest. Job records live outside the repo, never in
 /tmp. A candidate-match is a lead: integrate it, then only `tools/match.py verify` (full ROM SHA1) proves it.
@@ -155,6 +158,7 @@ def prepare(a):
     if addr % 4:
         raise ValueError(f'{name} is not 4-aligned: an agbcc object starts 4-aligned (tools/configure.py)')
     span = project.symbol_span(addr)
+    rodata = [[t_addr, 4 * len(words)] for _path, _label, t_addr, words in project.switch_tables([name])]
     reference = None
     if a.reference:
         ref = Path(a.reference)
@@ -174,7 +178,8 @@ def prepare(a):
                                                else str(project.CC), *project.CC_FLAGS],
             [project.binutil('as'), *project.AS_FLAGS]]
     manifest = dict(kind='code', root=str(root), branch=git(root, 'branch', '--show-current'), head=head(root),
-                    target=name, module=project.VERSION, start=addr, end=addr + span, mode=kind, language='c',
+                    target=name, module=project.VERSION, start=addr, end=addr + span, rodata=rodata, mode=kind,
+                    language='c',
                     profile='agbcc ' + ' '.join(project.CC_FLAGS), reference=reference,
                     reference_sha256=digest(root / reference) if reference else None, argv=argv, evidence=evidence,
                     protected=protected_files(root))
@@ -183,16 +188,33 @@ def prepare(a):
     emit(manifest, getattr(a, 'summary', False), dest)
 
 
-def inspect_object(obj, target, span):
+def rodata_span(tables):
+    """(start, size) of the ROM switch tables an assignment records, which must be contiguous (one .rodata
+    section), or None when there are none."""
+    if not tables:
+        return None
+    tables = sorted(tables)
+    if any(a + size != b for (a, size), (b, _s) in zip(tables, tables[1:])):
+        raise ValueError('switch tables are not contiguous in ROM data; one .rodata section cannot hold them')
+    return tables[0][0], sum(size for _a, size in tables)
+
+
+def inspect_object(obj, target, span, rodata=None):
     """Function-only contract: the only allocated contents are .text, which starts with the assigned function, is
-    the only function defined, and is the target span long (function, literal pool, END_PAD)."""
+    the only function defined, and is the target span long (function, literal pool, END_PAD), plus, for a function
+    with switch tables in ROM data (rodata: their (start, size)), a .rodata section exactly that long."""
     secs = project.elf_sections(obj)
     syms = project.elf_symbols(obj)
     alloc = [dict(name=n, size=size, flags=flags) for n, _t, flags, _o, size in secs if flags & 2 and size]
+    allowed = ('.text', '.rodata') if rodata else ('.text',)
     problems = []
-    if any(s['name'] != '.text' for s in alloc):
+    if any(s['name'] not in allowed for s in alloc):
         problems.append('unexpected allocatable section (function-only contract): '
-                        + ', '.join(s['name'] for s in alloc if s['name'] != '.text'))
+                        + ', '.join(s['name'] for s in alloc if s['name'] not in allowed))
+    ro = next((s for s in alloc if s['name'] == '.rodata'), None)
+    if rodata and (ro is None or ro['size'] != rodata[1]):
+        problems.append(f'.rodata is {ro["size"] if ro else 0:#x} bytes, the switch tables at 0x{rodata[0]:08X} '
+                        f'are {rodata[1]:#x}')
     defined = [s[0] for s in syms if s[4] == 2 and s[5] != 0]
     if defined != [target]:
         problems.append(f'expected only the assigned function {target}, object defines {defined}')
@@ -207,22 +229,33 @@ def inspect_object(obj, target, span):
     if text and text['size'] != span:
         problems.append(f'.text is {text["size"]:#x} bytes, the target span is {span:#x}')
     relocs = [dict(offset=o, type=t, symbol=n, size=sz) for o, t, n, sz in project.elf_relocs(obj)]
+    if ro:
+        relocs += [dict(section='.rodata', offset=o, type=t, symbol=n, size=sz)
+                   for o, t, n, sz in project.elf_relocs(obj, '.rodata')]
     return dict(allocatable=alloc, symbols=[list(s) for s in syms], relocations=relocs, problems=problems)
 
 
-def text_bytes(obj):
-    sec = next(s for s in project.elf_sections(obj) if s[0] == '.text')
+def text_bytes(obj, section='.text'):
+    sec = next(s for s in project.elf_sections(obj) if s[0] == section)
     return Path(obj).read_bytes()[sec[3]:sec[3] + sec[4]]
 
 
-def compare(target, cand, relocs):
+def compare(target, cand, relocs, own=None):
     """(differing halfwords, total). Halfwords the object leaves to the linker (relocations) are masked; every other
-    halfword, including literal-pool constants, must be equal."""
+    halfword, including literal-pool constants, must be equal. `own` maps the object's own section names to their
+    ROM addresses: a data word (R_ARM_ABS32) relocated against one of them is not masked but resolved (address plus
+    the addend stored in the word) and must equal the ROM word."""
     n = len(target) // 2
     if len(cand) != len(target):
         return n, n
-    masked = {(o + k) // 2 for o, _t, _n, size in relocs for k in range(0, size, 2)}
-    return sum(1 for i in range(n) if i not in masked and target[2 * i:2 * i + 2] != cand[2 * i:2 * i + 2]), n
+    own = own or {}
+    masked, bad = set(), 0
+    for o, t, name, size in relocs:
+        if t in project.RELOC_DATA and name in own:
+            value = (own[name] + int.from_bytes(cand[o:o + 4], 'little')) & 0xFFFFFFFF
+            bad += 2 * (value != int.from_bytes(target[o:o + 4], 'little'))
+        masked |= {(o + k) // 2 for k in range(0, size, 2)}
+    return bad + sum(1 for i in range(n) if i not in masked and target[2 * i:2 * i + 2] != cand[2 * i:2 * i + 2]), n
 
 
 def judge(a):
@@ -274,7 +307,8 @@ def judge(a):
                 record['status'] = 'compile'
             else:
                 span = m['end'] - m['start']
-                audit = inspect_object(obj, m['target'], span)
+                rodata = rodata_span(m.get('rodata'))
+                audit = inspect_object(obj, m['target'], span, rodata)
                 atomic_json(dest / 'object.json', audit)
                 for tool, args, log in [('readelf', ['-SWsr'], 'readelf.txt'), ('objdump', ['-dr'], 'object.diff.txt')]:
                     view = run([project.binutil(tool), *args, str(obj)], root)
@@ -287,10 +321,21 @@ def judge(a):
                 (dest / 'candidate.bin').write_bytes(cand)
                 if not audit['problems']:
                     relocs = project.elf_relocs(obj)
-                    bad, n = compare(target, cand, relocs)
+                    own = {'.text': m['start']}
+                    if rodata:
+                        own['.rodata'] = rodata[0]
+                    bad, n = compare(target, cand, relocs, own)
                     record.update(diffs=bad, total=n, size=len(cand), raw_equal=cand == target,
                                   relocations=[[o, t, s] for o, t, s, _ in relocs],
                                   status='candidate-match' if bad == 0 else 'unmatched')
+                    if rodata:
+                        ro_target = project.rom_bytes(*rodata)
+                        ro_cand = text_bytes(obj, '.rodata')
+                        (dest / 'target.rodata.bin').write_bytes(ro_target)
+                        (dest / 'candidate.rodata.bin').write_bytes(ro_cand)
+                        ro_bad, ro_n = compare(ro_target, ro_cand, project.elf_relocs(obj, '.rodata'), own)
+                        record.update(rodata_diffs=ro_bad, rodata_total=ro_n, diffs=bad + ro_bad, total=n + ro_n,
+                                      status='candidate-match' if bad + ro_bad == 0 else 'unmatched')
                 atomic_json(dest / 'byte-diff.json', {'target_size': len(target), 'candidate_size': len(cand),
                             'differences': [[i, x, y] for i, (x, y) in enumerate(zip(target, cand)) if x != y]})
         except subprocess.TimeoutExpired as e:

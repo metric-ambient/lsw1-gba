@@ -14,6 +14,8 @@
   lies outside the Thumb game code (`0x08000180`-`0x08043C3C`).
 - Link error "undefined reference to `gUnknown_XXXXXXXX`": the `data` line is missing from symbols.txt (a
   `disasm.py discover` rewrites the file; re-add the lines, `build.md` "C functions").
+- configure.py says a switch table "must be a ROM data region of its own": split the `data` region around the
+  address range it names in `config/usa/layout.txt` (`build.md` "C functions").
 - Judge says match, verify fails: a wrong callee or data name (the judge masks relocations). Run the workspace
   `precheck_syms.py` and `check.py` referents, compare the target's `bl` targets and pool words.
 - Prologue or epilogue differ for every attempt: check the compiler is `old_agbcc` with the full flag set
