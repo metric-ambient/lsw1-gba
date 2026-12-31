@@ -75,6 +75,7 @@ src/auto/sub_080019C8.c sub_080019C8
 src/auto/sub_080019F4.c sub_080019F4
 src/auto/sub_08001B00.c sub_08001B00
 src/auto/sub_08001BF0.c sub_08001BF0
+src/auto/sub_08001C24.c sub_08001C24
 src/auto/sub_08001D14.c sub_08001D14
 src/auto/sub_08001DD4.c sub_08001DD4
 src/auto/sub_08001E24.c sub_08001E24
