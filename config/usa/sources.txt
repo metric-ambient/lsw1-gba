@@ -613,6 +613,7 @@ src/auto/sub_08012EF0.c sub_08012EF0
 src/auto/sub_08012F1C.c sub_08012F1C
 src/auto/sub_08012F4C.c sub_08012F4C
 src/auto/sub_08012F7C.c sub_08012F7C
+src/auto/sub_08012FAC.c sub_08012FAC
 src/auto/sub_0801334C.c sub_0801334C
 src/auto/sub_080133A0.c sub_080133A0
 src/auto/sub_080133D4.c sub_080133D4
