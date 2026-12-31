@@ -1643,6 +1643,7 @@ src/auto/sub_0803E018.c sub_0803E018
 src/auto/sub_0803E604.c sub_0803E604
 src/auto/sub_0803E6CC.c sub_0803E6CC
 src/auto/sub_0803E774.c sub_0803E774
+src/auto/sub_0803E814.c sub_0803E814
 src/auto/sub_0803ED14.c sub_0803ED14
 src/auto/sub_0803EDD8.c sub_0803EDD8
 src/auto/sub_0803EE4C.c sub_0803EE4C
