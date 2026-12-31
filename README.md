@@ -10,11 +10,11 @@ The asm build rebuilds the ROM byte for byte; matched functions are C built with
 ## Progress
 
 <!-- progress:start -->
-`██████████████████░░` **92.27%** of the game code matched in C · 1913/1958 game functions
+`███████████████████░` **93.94%** of the game code matched in C · 1935/1958 game functions
 
 | Part of the code | Functions in C | Bytes in C | Share |
 |---|---|---|---|
-| Game code | 1913/1958 | 0x3e70c/0x43abc | 92.27% |
+| Game code | 1935/1958 | 0x3f91c/0x43abc | 93.94% |
 | Libraries (SDK, libgcc, Krawall) | 0/226 | 0x0/0x6018 | 0.00% |
 
 *Updated 2026-12-30 by `python tools/match.py progress`. A function counts only when it compiles to the exact same bytes and the ROM still rebuilds byte for byte.*
