@@ -2,7 +2,7 @@
 
 **Result (phase 4, 2026-10-29):** the game's Thumb code is reproduced by **`old_agbcc` with
 `-O2 -mthumb-interwork -mtpcs-frame -mtpcs-leaf-frame`**, using pret's agbcc with two patches (the tpcs-frame
-patch, and the original-codegen patch for GCSE memory handling, jump tables and the address reload class). Four game functions
+patch, and the original-codegen patch for GCSE memory handling, jump tables, the address reload class and giv combination). Four game functions
 match instruction for instruction, with `bl` targets and literal-pool words masked (table below). This is a lead,
 not proof: only `ninja verify` (ROM SHA1) proves a match, and that needs C linked into the build (phase 5).
 
@@ -36,7 +36,7 @@ With the flags off, the output is unchanged. The patch is GPL-2.0-or-later, like
 
 ## Why the original-codegen patch
 
-`tools/agbcc-original-codegen.patch` changes three things that agbcc does differently from the game's compiler.
+`tools/agbcc-original-codegen.patch` changes four things that agbcc does differently from the game's compiler.
 
 **GCSE memory handling (`gcc/gcse.c`).** In the ROM, a memory expression (a load, or a literal-pool load of a
 global's address) is never reused across a basic block that contains any store or call. For example
@@ -79,6 +79,17 @@ The patch removes the Thumb definition, so `reload.c` falls back to its default,
 the older behavior. With it, `sub_0800037C`, `sub_080062F8`, `sub_0800E6F8`, `sub_0802DD20` and
 `sub_080417AC` compile to the original bytes, and no function in `config/usa/sources.txt` changes.
 
+**Giv combination (`gcc/loop.c`).** In the ROM, a loop that loads through a pointer induction variable bumps
+the pointer right after the load, as in `sub_0801E2E0` (`ldrb; adds r3, #16`): the DEST_REG giv of the
+address is combined into the DEST_ADDR giv of the memory reference. agbcc's `combine_givs_p` refuses that
+combination ("But don't combine a DEST_REG giv with a DEST_ADDR giv; we want the combination to be the other
+way round"), added with the change of Wed Jan 27 1999 (J"orn Rennecke) in agbcc's `gcc_arm/ChangeLog`
+("combine_givs: Don't combine a DEST_REG giv with a DEST_ADDR giv"). `gcc/loop.c` of egcs-1.1.2 and of the
+gcc-mirror/gcc trunk before that commit (3ec2b59097) combine identical givs of either type; the patch restores
+that test (`if (tem == g1->dest_reg)`). With it, `sub_08000844`, `sub_08008810`, `sub_0801E2E0` and
+`sub_080268F4` compile to the original bytes. `sub_0801DB1C` was rewritten with a struct for its text box so
+that it matches under the restored test (and under the old one).
+
 Evidence for the patch: with it, all functions in
 `config/usa/sources.txt` still build to the original ROM (`tools/match.py verify`), and
 functions that unpatched agbcc cannot match (`sub_08015258`, `sub_080275B4`, `sub_08015C58`, and the jump-table
@@ -87,17 +98,15 @@ agbcc.
 
 ## Checked, not changed
 
-These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps all
-1,852 functions matching:
-- `gcc/loop.c` `combine_givs_p`: the test "don't combine a DEST_REG giv with a DEST_ADDR giv" came with the
-  change of Wed Jan 27 1999 (J"orn Rennecke, `gcc_arm/ChangeLog`); egcs-1.1.2 combines identical givs of any
-  type. The older test makes `sub_08000844`, `sub_08008810`, `sub_0801E2E0` and `sub_080268F4` match (a pointer
-  increment placed right after its load), but changes `sub_0801DB1C`, whose current C then gets its `s[pos]`
-  address strength-reduced.
+These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:
 - `gcc/flow.c` `merge_blocks` (CYGNUS LOCAL, new on Thu May 28 1998 in `gcc_arm/ChangeLog.Cygnus`; later
-  entries of Sep 14 1998, Dec 2 1998, Jan 19, 21 and 26 1999 and Mar 1 1999). Removing the Jan 19 1999 code for
-  the last block changes nothing. With no block merging at all, seven unmatched functions match, but
-  `sub_0801E96C`, `sub_08018198` and `sub_08035F88` change.
+  entries of Sep 14 1998, Dec 2 1998, Jan 19, 21 and 26 1999 and Mar 1 1999). The Jan 19 entries (limited
+  merging with the last basic block; no merge with the epilogue for a block that is just a JUMP_INSN), the
+  Jan 21 entries (EH-note search stops at the block end; EH and CODE_LABEL handling for the exit block) and the
+  Jan 26 entry (no squeeze_notes when start == end) are all in the last-block code and the EH-note scan.
+  Reverting them, alone or together, changes no function, matched or not. With
+  no block merging at all, seven unmatched functions match, but `sub_0801E96C`, `sub_08018198` and
+  `sub_08035F88` change.
 - `gcc/gcse.c` `delete_null_pointer_checks` (CYGNUS LOCAL, Oct 19 1998): calling it or not changes no matched function.
 - Older trunk versions (Jan 16 to Feb 14 1999, gcc-mirror/gcc) of `cse.c`, `combine.c`, `regmove.c`,
   `local-alloc.c`, `global.c`, `regclass.c`, `alias.c`, `explow.c`, `expmed.c`, `stor-layout.c` and

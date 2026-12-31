@@ -2,8 +2,8 @@
 # Builds agbcc (pret's open-source GCC 2.9 for Thumb) natively and installs it into tools/agbcc/{bin,include,lib}.
 # Clones pret/agbcc at a pinned commit into tools/agbcc/src (git-ignored) and applies two patches:
 #   tools/agbcc-tpcs-frame.patch        restores -mtpcs-frame / -mtpcs-leaf-frame (pret removed them in d28ac43)
-#   tools/agbcc-original-codegen.patch  egcs/gcc-2.95 GCSE memory handling, jump tables in .rodata and
-#                                       BASE_REG_CLASS for every address reload
+#   tools/agbcc-original-codegen.patch  egcs/gcc-2.95 GCSE memory handling, jump tables in .rodata,
+#                                       BASE_REG_CLASS for every address reload and egcs-1.1.2 giv combination
 # builds with the upstream build.sh and checks each patch's effect. Why: docs/compiler.md.
 # Needs: git, make, a host C compiler, arm-none-eabi-as and arm-none-eabi-ar (Homebrew arm-none-eabi-binutils).
 set -e
@@ -70,4 +70,6 @@ $CC1 "$TMP/m.c" -o "$TMP/m.s"
 [ "$(grep -cE 'ldr	r[0-9], \.L[0-9]+$' "$TMP/m.s")" = 2 ] || { echo "setup_agbcc: GCSE memory patch has no effect" >&2; exit 1; }
 # Address reloads use BASE_REG_CLASS (no Thumb MODE_BASE_REG_CLASS).
 ! grep -q MODE_BASE_REG_CLASS "$SRC/gcc/thumb.h" || { echo "setup_agbcc: thumb.h still defines MODE_BASE_REG_CLASS" >&2; exit 1; }
+# Identical givs combine whatever their type.
+! grep -q "But don't combine a DEST_REG giv" "$SRC/gcc/loop.c" || { echo "setup_agbcc: loop.c still refuses DEST_REG/DEST_ADDR giv combination" >&2; exit 1; }
 echo "setup_agbcc: OK ($DEST/bin: $(ls "$DEST/bin" | tr '\n' ' '))"

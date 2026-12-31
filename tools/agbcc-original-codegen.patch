@@ -1,4 +1,4 @@
-Restores three code-generation behaviors of the game's compiler in pret/agbcc at
+Restores four code-generation behaviors of the game's compiler in pret/agbcc at
 da598c1d918402c42c0c0d7128ba14567f3175e9 (why and evidence: docs/compiler.md):
 - gcc/gcse.c: the memory tracking of FSF egcs-1.1.x and gcc-2.95 (mem_set_in_block, mem_first_set,
   mem_last_set): a store or a call in a basic block kills every memory expression of that block. agbcc has
@@ -9,6 +9,9 @@ da598c1d918402c42c0c0d7128ba14567f3175e9 (why and evidence: docs/compiler.md):
   thumb.h of egcs-1.1.2 and gcc-2.95. agbcc has the Cygnus change of 1999-09-08 (gcc_arm/ChangeLog:
   "reload.c (MODE_BASE_REG_CLASS): Provide default definition and replace all uses of BASE_REG_CLASS")
   with a Thumb definition that asks for LO_REGS in QImode and HImode.
+- gcc/loop.c: combine_givs_p combines identical givs of any type, as in egcs-1.1.2 and the trunk before
+  1999-01-27. agbcc has the change of Wed Jan 27 1999 (J"orn Rennecke, gcc_arm/ChangeLog: "combine_givs:
+  Don't combine a DEST_REG giv with a DEST_ADDR giv").
 Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0). Applied by tools/setup_agbcc.sh.
 
 diff --git a/gcc/gcse.c b/gcc/gcse.c
@@ -384,6 +387,22 @@ index 9c82ab6..705e762 100755
  	}
        x = XEXP (x, 0);
        goto repeat;
+diff --git a/gcc/loop.c b/gcc/loop.c
+index 68a3347..f9513b8 100755
+--- a/gcc/loop.c
++++ b/gcc/loop.c
+@@ -6711,10 +6711,7 @@ combine_givs_p (g1, g2)
+   /* If these givs are identical, they can be combined.  We use the results
+      of express_from because the addends are not in a canonical form, so
+      rtx_equal_p is a weaker test.  */
+-  /* But don't combine a DEST_REG giv with a DEST_ADDR giv; we want the
+-     combination to be the other way round.  */
+-  if (tem == g1->dest_reg
+-      && (g1->giv_type == DEST_REG || g2->giv_type == DEST_ADDR))
++  if (tem == g1->dest_reg)
+     {
+       return g1->dest_reg;
+     }
 diff --git a/gcc/telf.h b/gcc/telf.h
 index 1b491b8..4328a4d 100755
 --- a/gcc/telf.h
