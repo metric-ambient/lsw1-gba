@@ -890,6 +890,7 @@ src/auto/sub_0801B8E8.c sub_0801B8E8
 src/auto/sub_0801B940.c sub_0801B940
 src/auto/sub_0801B99C.c sub_0801B99C
 src/auto/sub_0801BA64.c sub_0801BA64
+src/auto/sub_0801BB24.c sub_0801BB24
 src/auto/sub_0801BB8C.c sub_0801BB8C
 src/auto/sub_0801BBF4.c sub_0801BBF4
 src/auto/sub_0801BC88.c sub_0801BC88
