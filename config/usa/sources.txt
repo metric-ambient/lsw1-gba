@@ -732,6 +732,7 @@ src/auto/sub_08015E0C.c sub_08015E0C
 src/auto/sub_08015E68.c sub_08015E68
 src/auto/sub_08015ED4.c sub_08015ED4
 src/auto/sub_08015F4C.c sub_08015F4C
+src/auto/sub_08016000.c sub_08016000
 src/auto/sub_0801603C.c sub_0801603C
 src/auto/sub_0801607C.c sub_0801607C
 src/auto/sub_080160BC.c sub_080160BC
