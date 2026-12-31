@@ -372,6 +372,7 @@ src/auto/sub_0800C3C8.c sub_0800C3C8
 src/auto/sub_0800C3F0.c sub_0800C3F0
 src/auto/sub_0800C438.c sub_0800C438
 src/auto/sub_0800C468.c sub_0800C468
+src/auto/sub_0800C4A0.c sub_0800C4A0
 src/auto/sub_0800C554.c sub_0800C554
 src/auto/sub_0800C6E0.c sub_0800C6E0
 src/auto/sub_0800C7E0.c sub_0800C7E0
