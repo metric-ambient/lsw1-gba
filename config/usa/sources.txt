@@ -106,6 +106,7 @@ src/auto/sub_08002B50.c sub_08002B50
 src/auto/sub_08002C64.c sub_08002C64
 src/auto/sub_08002D24.c sub_08002D24
 src/auto/sub_08002D90.c sub_08002D90
+src/auto/sub_08002DF8.c sub_08002DF8
 src/auto/sub_08003D48.c sub_08003D48
 src/auto/sub_08003DA4.c sub_08003DA4
 src/auto/sub_08003DD4.c sub_08003DD4
