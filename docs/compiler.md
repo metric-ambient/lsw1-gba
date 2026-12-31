@@ -121,6 +121,20 @@ branch change of Mon Oct 18 1999 (Jeffrey A Law), which is later than the game's
 gcc 2.7.2 have the fallback. It is inferred from the ROM: with it, `sub_0800E488` compiles to the original
 bytes, and all functions in `config/usa/sources.txt` still match. No narrower rule was found.
 
+## Inferred cprop rule (no older source)
+
+`tools/agbcc-inferred-cprop.patch` is inferred from the ROM alone. In `gcse.c` copy propagation, an
+assignment whose source is a register made by the current GCSE run (a PRE reaching register) is
+transparent through blocks that do not change it, as with the FSF fix of 16 Apr 1999; every other
+assignment counts as altered in every block, as with agbcc's all-ones TRANSP, so it reaches only the
+block after its own. Of the functions that decide between the two TRANSP behaviors, `sub_0803733C`,
+`sub_0803CBC8`, `sub_08026F3C`, `sub_08026C2C` and `sub_08007BA4` need the PRE copies propagated in the final
+pass, and ten matched functions need the copies that existed before GCSE left alone. With the rule all
+functions in `config/usa/sources.txt` still match and those five compile to the original bytes.
+`sub_08039654` would also need one first-pass propagation of a user copy, which the rule leaves out. A rule
+that instead blocks propagation into and inside loops fits that function but changes `sub_08002A80` and
+`sub_08033874`.
+
 ## Checked, not changed
 
 These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:

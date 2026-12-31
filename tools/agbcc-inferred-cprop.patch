@@ -1,0 +1,74 @@
+Inferred from ROM evidence; no older GCC or Cygnus source shows this rule. Applied last by
+tools/setup_agbcc.sh, after tools/agbcc-inferred-combine-lastvalue.patch.
+
+Rule: gcse.c copy propagation (cprop) treats an assignment as transparent through a basic block, as the
+FSF fix of 16 Apr 1999 does (TRANSP starts cleared when setp), only when its source is a register made by
+the current gcse_main run, that is a PRE reaching register. Every other assignment counts as altered in
+every block, as with agbcc's all-ones TRANSP, so it only reaches the block right after its own.
+
+Evidence: with agbcc's all-ones TRANSP, sub_0803733C, sub_0803CBC8, sub_08026F3C, sub_08026C2C and
+sub_08007BA4 do not match; their missing propagations are all copies made by PRE in the first pass and
+propagated in the final pass. With the FSF fix, ten matched functions change; each of their extra
+propagations is a copy that existed before gcse. With this rule all functions in config/usa/sources.txt
+still match and those five compile to the original bytes. sub_08039654 still needs one first-pass
+propagation of a user copy that the rule leaves out. Details: docs/compiler.md.
+Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0).
+
+--- a/gcc/gcse.c
++++ b/gcc/gcse.c
+@@ -401,6 +401,9 @@
+    This is named with "gcse" to not collide with global of same name.  */
+ static int max_gcse_regno;
+ 
++/* The first register number made by this run of gcse_main.  */
++static int gcse_first_regno;
++
+ /* Maximum number of cse-able expressions found.  */
+ static int n_exprs;
+ /* Maximum number of assignments for copy propagation found.  */
+@@ -650,6 +653,7 @@
+ 
+   /* Identify the basic block information for this function, including
+      successors and predecessors.  */
++  gcse_first_regno = max_reg_num ();
+   max_gcse_regno = max_reg_num ();
+   find_basic_blocks (f, max_gcse_regno, file);
+ 
+@@ -995,7 +999,12 @@
+   
+   /* Initialize any bitmaps that were passed in.  */
+   if (transp)
+-    sbitmap_vector_ones (transp, n_basic_blocks);
++    {
++      if (setp)
++	sbitmap_vector_zero (transp, n_basic_blocks);
++      else
++	sbitmap_vector_ones (transp, n_basic_blocks);
++    }
+   if (comp)
+     sbitmap_vector_zero (comp, n_basic_blocks);
+   if (antloc)
+@@ -1021,7 +1030,22 @@
+ 	     then reset the bits for those that are.  */
+ 
+ 	  if (transp)
+-	    compute_transp (expr->expr, indx, transp, setp);
++	    {
++	      compute_transp (expr->expr, indx, transp, setp);
++
++	      /* For copy propagation, only a copy from a register made by
++		 this pass reaches past the block after it.  Every other
++		 assignment counts as altered in every block.  */
++	      if (setp
++		  && ! (GET_CODE (SET_SRC (expr->expr)) == REG
++			&& REGNO (SET_SRC (expr->expr)) >= gcse_first_regno))
++		{
++		  int bb;
++
++		  for (bb = 0; bb < n_basic_blocks; bb++)
++		    SET_BIT (transp[bb], indx);
++		}
++	    }
+ 
+ 	  /* The occurrences recorded in antic_occr are exactly those that
+ 	     we want to set to non-zero in ANTLOC.  */
