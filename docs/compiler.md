@@ -96,6 +96,17 @@ functions that unpatched agbcc cannot match (`sub_08015258`, `sub_080275B4`, `su
 functions `sub_08026B94` and `sub_0802A758`) compile to the original bytes. The patch is GPL-2.0-or-later, like
 agbcc.
 
+## Inferred merge_blocks rule (no older source)
+
+`tools/agbcc-inferred-merge.patch`, applied after the original-codegen patch, is inferred from the ROM alone:
+no older GCC or Cygnus source shows it. `merge_blocks` does not move the default block of a `switch` up next
+to a block that holds only the jump to it, the last unconditional `b` of a compare-chain dispatch. `stmt.c`
+records the labels of explicit default cases for this; every other merge is unchanged. In the ROM, each merge
+that agbcc makes and the game keeps moves an if block or a case body (`sub_0801E96C`, `sub_08018198`,
+`sub_08035F88`), and each move that the game does not make is such a default block (`sub_0803AB84`,
+`sub_08032C94`, `sub_08032090`, `sub_0803235C`, `sub_08031B84`, `sub_0803277C`, `sub_0801AEB4`). With the
+rule, all functions in `config/usa/sources.txt` still match, and those seven compile to the original bytes.
+
 ## Checked, not changed
 
 These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:

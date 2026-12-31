@@ -1,0 +1,84 @@
+Inferred from ROM evidence; no older GCC or Cygnus source shows this rule, so it is kept apart from
+tools/agbcc-original-codegen.patch (whose changes each restore dated older code) and is applied after it.
+
+Rule: flow.c merge_blocks (CYGNUS LOCAL) does not move the default block of a switch statement up next to a
+block that holds only the jump to it, which is the last unconditional jump of a compare-chain dispatch.
+stmt.c records the CODE_LABEL of every explicit default case in switch_default_labels; merge_blocks skips a
+merge whose successor starts with one of those labels when the predecessor block is only a jump insn.
+Every other merge is unchanged.
+
+Evidence: in the ROM, every merge that agbcc's merge_blocks makes and the game keeps moves an if block or a
+case body (sub_0801E96C, sub_08018198, sub_08035F88), while every move the game does not make is a switch's
+default block reached from the dispatch's final `b` (sub_0803AB84, sub_08032C94, sub_08032090, sub_0803235C,
+sub_08031B84, sub_0803277C, sub_0801AEB4). The ChangeLog.Cygnus entries for merge_blocks dated 19, 21 and
+26 Jan 1999 only touch the last-block code and the EH-note scan; reverting them changes none of these.
+Details: docs/compiler.md.
+Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0). Applied by tools/setup_agbcc.sh.
+
+diff --git a/gcc/flow.c b/gcc/flow.c
+index 08db64d..44e031d 100755
+--- a/gcc/flow.c
++++ b/gcc/flow.c
+@@ -3807,6 +3807,8 @@ compute_dominators (dominators, post_dominators, s_preds, s_succs)
+    penalties for the predicted path through a function.  As a side effect
+    blocks which are not part of a loop would be removed from the loop.  */
+ 
++extern rtx switch_default_labels;
++
+ void
+ merge_blocks (f)
+      rtx f;
+@@ -3947,6 +3949,21 @@ merge_blocks (f)
+ 	    continue;
+ 	}
+ 
++      /* Leave the default block of a switch where it is when the block
++	 that jumps to it holds only that jump.  */
++      if (BLOCK_HEAD (bb) == BLOCK_END (bb)
++	  && GET_CODE (BLOCK_END (bb)) == JUMP_INSN
++	  && GET_CODE (BLOCK_HEAD (succ_bb)) == CODE_LABEL)
++	{
++	  rtx l;
++
++	  for (l = switch_default_labels; l; l = XEXP (l, 1))
++	    if (XEXP (l, 0) == BLOCK_HEAD (succ_bb))
++	      break;
++	  if (l)
++	    continue;
++	}
++
+       /* If BB is not already in a chain, then it becomes a chain
+ 	 header.  */
+       if (!TEST_BIT (trailers, bb))
+diff --git a/gcc/stmt.c b/gcc/stmt.c
+index 7726ff5..31c646f 100755
+--- a/gcc/stmt.c
++++ b/gcc/stmt.c
+@@ -464,9 +464,14 @@ init_stmt ()
+   init_eh ();
+ }
+ 
++/* The CODE_LABELs of the default cases of the switch statements of the
++   current function, as an INSN_LIST.  */
++rtx switch_default_labels;
++
+ void
+ init_stmt_for_function ()
+ {
++  switch_default_labels = 0;
+   /* We are not currently within any block, conditional, loop or case.  */
+   block_stack = 0;
+   stack_block_stack = 0;
+@@ -4838,6 +4843,12 @@ expand_end_case (orig_index)
+ 	  && TREE_CODE (index_expr) != INTEGER_CST)
+ 	check_for_full_enumeration_handling (TREE_TYPE (orig_index));
+ 
++      if (thiscase->data.case_stmt.default_label != 0)
++	switch_default_labels
++	  = gen_rtx_INSN_LIST (VOIDmode,
++			       label_rtx (thiscase->data.case_stmt.default_label),
++			       switch_default_labels);
++
+       /* If we don't have a default-label, create one here,
+ 	 after the body of the switch.  */
+       if (thiscase->data.case_stmt.default_label == 0)
