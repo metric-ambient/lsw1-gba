@@ -742,6 +742,7 @@ src/auto/sub_080169F8.c sub_080169F8
 src/auto/sub_08016A60.c sub_08016A60
 src/auto/sub_08016AD8.c sub_08016AD8
 src/auto/sub_08016B50.c sub_08016B50
+src/auto/sub_08016BD8.c sub_08016BD8
 src/auto/sub_08016DDC.c sub_08016DDC
 src/auto/sub_08016E00.c sub_08016E00
 src/auto/sub_08016FD8.c sub_08016FD8
