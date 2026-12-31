@@ -95,6 +95,7 @@ src/auto/sub_08002138.c sub_08002138
 src/auto/sub_08002174.c sub_08002174
 src/auto/sub_08002198.c sub_08002198
 src/auto/sub_080021BC.c sub_080021BC
+src/auto/sub_080021E8.c sub_080021E8
 src/auto/sub_080023D8.c sub_080023D8
 src/auto/sub_080024DC.c sub_080024DC
 src/auto/sub_08002550.c sub_08002550
