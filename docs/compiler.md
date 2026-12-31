@@ -113,6 +113,14 @@ rule, all functions in `config/usa/sources.txt` still match, and those seven com
 inferred from the ROM alone. `merge_blocks` does not move a successor block whose last insn falls through
 into an insn that is neither a barrier nor a code label. With it, `sub_08028448` compiles to the original bytes, and all functions in `config/usa/sources.txt` still match.
 
+## Inferred get_last_value rule (later code, not a restoration)
+
+`tools/agbcc-inferred-combine-lastvalue.patch` makes `combine.c` `get_last_value` return 0 when the last set
+of a register comes after `subst_low_cuid`, without the previous-insn fallback. The code is the gcc-2.95
+branch change of Mon Oct 18 1999 (Jeffrey A Law), which is later than the game's compiler; egcs-1.1.2 and
+gcc 2.7.2 have the fallback. It is inferred from the ROM: with it, `sub_0800E488` compiles to the original
+bytes, and all functions in `config/usa/sources.txt` still match. No narrower rule was found.
+
 ## Checked, not changed
 
 These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:
