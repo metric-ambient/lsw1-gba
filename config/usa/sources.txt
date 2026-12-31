@@ -20,6 +20,7 @@ src/auto/sub_080006E0.c sub_080006E0
 src/auto/sub_0800070C.c sub_0800070C
 src/auto/sub_0800074C.c sub_0800074C
 src/auto/sub_080007C8.c sub_080007C8
+src/auto/sub_08000844.c sub_08000844
 src/auto/sub_080008C4.c sub_080008C4
 src/auto/sub_0800095C.c sub_0800095C
 src/auto/sub_080009A0.c sub_080009A0
