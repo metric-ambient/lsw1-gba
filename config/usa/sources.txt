@@ -1243,6 +1243,7 @@ src/auto/sub_08027A6C.c sub_08027A6C
 src/auto/sub_08027B1C.c sub_08027B1C
 src/auto/sub_08027C80.c sub_08027C80
 src/auto/sub_08027ECC.c sub_08027ECC
+src/auto/sub_08027F08.c sub_08027F08
 src/auto/sub_08028238.c sub_08028238
 src/auto/sub_08028558.c sub_08028558
 src/auto/sub_0802867C.c sub_0802867C
