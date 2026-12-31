@@ -1184,6 +1184,7 @@ src/auto/sub_08029ACC.c sub_08029ACC
 src/auto/sub_08029C64.c sub_08029C64
 src/auto/sub_08029D14.c sub_08029D14
 src/auto/sub_08029D70.c sub_08029D70
+src/auto/sub_08029DEC.c sub_08029DEC
 src/auto/sub_08029E14.c sub_08029E14
 src/auto/sub_08029F24.c sub_08029F24
 src/auto/sub_0802A110.c sub_0802A110
