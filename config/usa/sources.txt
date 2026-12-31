@@ -624,6 +624,7 @@ src/auto/sub_080131E4.c sub_080131E4
 src/auto/sub_08013218.c sub_08013218
 src/auto/sub_08013254.c sub_08013254
 src/auto/sub_080132A0.c sub_080132A0
+src/auto/sub_080132F0.c sub_080132F0
 src/auto/sub_0801334C.c sub_0801334C
 src/auto/sub_080133A0.c sub_080133A0
 src/auto/sub_080133D4.c sub_080133D4
