@@ -662,6 +662,7 @@ src/auto/sub_08013DEC.c sub_08013DEC
 src/auto/sub_08013E28.c sub_08013E28
 src/auto/sub_08013E64.c sub_08013E64
 src/auto/sub_08013EA0.c sub_08013EA0
+src/auto/sub_08013F18.c sub_08013F18
 src/auto/sub_08013FB4.c sub_08013FB4
 src/auto/sub_08013FD4.c sub_08013FD4
 src/auto/sub_08014098.c sub_08014098
