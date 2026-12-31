@@ -916,6 +916,7 @@ src/auto/sub_0801C46C.c sub_0801C46C
 src/auto/sub_0801C568.c sub_0801C568
 src/auto/sub_0801C5AC.c sub_0801C5AC
 src/auto/sub_0801C5EC.c sub_0801C5EC
+src/auto/sub_0801C61C.c sub_0801C61C
 src/auto/sub_0801C6AC.c sub_0801C6AC
 src/auto/sub_0801C6F8.c sub_0801C6F8
 src/auto/sub_0801C8DC.c sub_0801C8DC
