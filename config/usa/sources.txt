@@ -582,6 +582,7 @@ src/auto/sub_08012544.c sub_08012544
 src/auto/sub_08012570.c sub_08012570
 src/auto/sub_080125B4.c sub_080125B4
 src/auto/sub_080125F8.c sub_080125F8
+src/auto/sub_0801262C.c sub_0801262C
 src/auto/DisableVCountIntr.c DisableVCountIntr
 src/auto/sub_080126B4.c sub_080126B4
 src/auto/HBlankIntr.c HBlankIntr
