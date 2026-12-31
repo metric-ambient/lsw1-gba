@@ -1,10 +1,14 @@
-Restores two code-generation behaviors of the game's compiler in pret/agbcc at
+Restores three code-generation behaviors of the game's compiler in pret/agbcc at
 da598c1d918402c42c0c0d7128ba14567f3175e9 (why and evidence: docs/compiler.md):
 - gcc/gcse.c: the memory tracking of FSF egcs-1.1.x and gcc-2.95 (mem_set_in_block, mem_first_set,
   mem_last_set): a store or a call in a basic block kills every memory expression of that block. agbcc has
   the Cygnus change of 1999-01-16 (gcc_arm/ChangeLog.Cygnus) that replaced it with modify_mem_list and
   alias analysis. The restored code is gcc/gcse.c of gcc-2.95 (the same in egcs-1.1.2), in agbcc's style.
 - gcc/telf.h: JUMP_TABLES_IN_TEXT_SECTION 0, so switch jump tables go to .rodata.
+- gcc/thumb.h: no MODE_BASE_REG_CLASS, so reload uses BASE_REG_CLASS for every address reload, as in the
+  thumb.h of egcs-1.1.2 and gcc-2.95. agbcc has the Cygnus change of 1999-09-08 (gcc_arm/ChangeLog:
+  "reload.c (MODE_BASE_REG_CLASS): Provide default definition and replace all uses of BASE_REG_CLASS")
+  with a Thumb definition that asks for LO_REGS in QImode and HImode.
 Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0). Applied by tools/setup_agbcc.sh.
 
 diff --git a/gcc/gcse.c b/gcc/gcse.c
@@ -393,3 +397,18 @@ index 1b491b8..4328a4d 100755
  
  #undef READONLY_DATA_SECTION
  #define READONLY_DATA_SECTION	rdata_section
+diff --git a/gcc/thumb.h b/gcc/thumb.h
+index 219e3a6..c1eaca8 100755
+--- a/gcc/thumb.h
++++ b/gcc/thumb.h
+@@ -479,10 +479,6 @@ enum reg_class
+ 
+ #define BASE_REG_CLASS BASE_REGS
+ 
+-#define MODE_BASE_REG_CLASS(MODE) 		\
+-    ((MODE) != QImode && (MODE) != HImode 	\
+-     ? BASE_REGS : LO_REGS)
+-
+ #define INDEX_REG_CLASS LO_REGS
+ 
+ /* When SMALL_REGISTER_CLASSES is nonzero, the compiler allows

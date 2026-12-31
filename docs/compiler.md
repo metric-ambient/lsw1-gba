@@ -2,7 +2,7 @@
 
 **Result (phase 4, 2026-10-29):** the game's Thumb code is reproduced by **`old_agbcc` with
 `-O2 -mthumb-interwork -mtpcs-frame -mtpcs-leaf-frame`**, using pret's agbcc with two patches (the tpcs-frame
-patch, and the original-codegen patch for GCSE memory handling and jump tables). Four game functions
+patch, and the original-codegen patch for GCSE memory handling, jump tables and the address reload class). Four game functions
 match instruction for instruction, with `bl` targets and literal-pool words masked (table below). This is a lead,
 not proof: only `ninja verify` (ROM SHA1) proves a match, and that needs C linked into the build (phase 5).
 
@@ -36,7 +36,7 @@ With the flags off, the output is unchanged. The patch is GPL-2.0-or-later, like
 
 ## Why the original-codegen patch
 
-`tools/agbcc-original-codegen.patch` changes two things that agbcc does differently from the game's compiler.
+`tools/agbcc-original-codegen.patch` changes three things that agbcc does differently from the game's compiler.
 
 **GCSE memory handling (`gcc/gcse.c`).** In the ROM, a memory expression (a load, or a literal-pool load of a
 global's address) is never reused across a basic block that contains any store or call. For example
@@ -67,11 +67,41 @@ right after the `mov pc`. With 0, `final.c` emits it in the read-only data secti
 egcs-1.1.2 and gcc-2.95.3, all define 1), so this line rests on the ROM evidence only.
 How the build places a C file's `.rodata`: `docs/build.md`.
 
+**Address reload class (`gcc/thumb.h`).** In the ROM, a reload for a QImode or HImode address may use any
+base register, not only r0-r7. For example `sub_0802DD20` stores a halfword from `r9` through an address in
+`r8` with `mov r2, r9; mov r0, r8; strh r2, [r0, #4]`, where agbcc picks the other order of reload registers.
+agbcc's `thumb.h` defines `MODE_BASE_REG_CLASS (MODE)` as `LO_REGS` for QImode and HImode, and its `reload.c`
+uses that macro for every address reload. Both come from the Cygnus change of Wed Sep 8 1999 (Nick Clifton,
+patch by Bernd Schmidt) in agbcc's `gcc_arm/ChangeLog`: "reload.c (MODE_BASE_REG_CLASS): Provide default
+definition and replace all uses of BASE_REG_CLASS with this macro." Neither `gcc/reload.c` nor
+`gcc/config/arm/thumb.h` of egcs-1.1.2 or gcc-2.95.3 has the macro; they use `BASE_REG_CLASS` (`BASE_REGS`).
+The patch removes the Thumb definition, so `reload.c` falls back to its default, `BASE_REG_CLASS`, which is
+the older behavior. With it, `sub_0800037C`, `sub_080062F8`, `sub_0800E6F8`, `sub_0802DD20` and
+`sub_080417AC` compile to the original bytes, and no function in `config/usa/sources.txt` changes.
+
 Evidence for the patch: with it, all functions in
 `config/usa/sources.txt` still build to the original ROM (`tools/match.py verify`), and
 functions that unpatched agbcc cannot match (`sub_08015258`, `sub_080275B4`, `sub_08015C58`, and the jump-table
 functions `sub_08026B94` and `sub_0802A758`) compile to the original bytes. The patch is GPL-2.0-or-later, like
 agbcc.
+
+## Checked, not changed
+
+These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps all
+1,852 functions matching:
+- `gcc/loop.c` `combine_givs_p`: the test "don't combine a DEST_REG giv with a DEST_ADDR giv" came with the
+  change of Wed Jan 27 1999 (J"orn Rennecke, `gcc_arm/ChangeLog`); egcs-1.1.2 combines identical givs of any
+  type. The older test makes `sub_08000844`, `sub_08008810`, `sub_0801E2E0` and `sub_080268F4` match (a pointer
+  increment placed right after its load), but changes `sub_0801DB1C`, whose current C then gets its `s[pos]`
+  address strength-reduced.
+- `gcc/flow.c` `merge_blocks` (CYGNUS LOCAL, new on Thu May 28 1998 in `gcc_arm/ChangeLog.Cygnus`; later
+  entries of Sep 14 1998, Dec 2 1998, Jan 19, 21 and 26 1999 and Mar 1 1999). Removing the Jan 19 1999 code for
+  the last block changes nothing. With no block merging at all, seven unmatched functions match, but
+  `sub_0801E96C`, `sub_08018198` and `sub_08035F88` change.
+- `gcc/gcse.c` `delete_null_pointer_checks` (CYGNUS LOCAL, Oct 19 1998): calling it or not changes no matched function.
+- Older trunk versions (Jan 16 to Feb 14 1999, gcc-mirror/gcc) of `cse.c`, `combine.c`, `regmove.c`,
+  `local-alloc.c`, `global.c`, `regclass.c`, `alias.c`, `explow.c`, `expmed.c`, `stor-layout.c` and
+  `reload1.c`, and the switch expansion of `stmt.c`, change no function in a way that matches more of the ROM.
 
 ## Probes
 
