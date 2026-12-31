@@ -1284,6 +1284,7 @@ src/auto/sub_0802D488.c sub_0802D488
 src/auto/sub_0802D4B4.c sub_0802D4B4
 src/auto/sub_0802D4DC.c sub_0802D4DC
 src/auto/sub_0802D518.c sub_0802D518
+src/auto/sub_0802D5A0.c sub_0802D5A0
 src/auto/sub_0802D5D4.c sub_0802D5D4
 src/auto/sub_0802D640.c sub_0802D640
 src/auto/sub_0802D688.c sub_0802D688
