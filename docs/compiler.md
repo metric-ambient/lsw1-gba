@@ -122,6 +122,17 @@ These agbcc passes differ from older GCC sources, but no change both restores da
 - Older trunk versions (Jan 16 to Feb 14 1999, gcc-mirror/gcc) of `cse.c`, `combine.c`, `regmove.c`,
   `local-alloc.c`, `global.c`, `regclass.c`, `alias.c`, `explow.c`, `expmed.c`, `stor-layout.c` and
   `reload1.c`, and the switch expansion of `stmt.c`, change no function in a way that matches more of the ROM.
+- Register allocation priorities: `allocno_compare` in `global.c` (`floor_log2 (n_refs) * n_refs /
+  live_length`), the `REG_N_REFS` loop-depth weighting in `flow.c` and the live-length doubling for
+  equivalences in `local-alloc.c` `update_equiv_regs` are the same in egcs-1.1.2 and gcc-2.95.3. `global.c` of
+  the trunk on 15 Oct 1998 changes no function, and building agbcc with x87 floating point changes none either.
+  Reverting the equivalences for registers set more than once (trunk, 11 Nov and 1 Dec 1998, `local-alloc.c` and
+  `reload1.c`) changes 96 matched functions.
+- The GCSE hash table sizes (`n_insns / 4` and `n_insns / 2`, at least 11, made odd, from `max_cuid`) are the
+  same in egcs-1.1.0, egcs-1.1.2, gcc-2.95 and agbcc.
+- `loop.c`, `loop.h` and `unroll.c` of the trunk on 16 Jan 1999 (the loop thresholds use the same
+  `n_non_fixed_regs` formula as egcs-1.1.2, and the Thumb `FIXED_REGISTERS` are unchanged) and `cse.c` of the
+  trunk on 15 Oct 1998 and 16 Jan 1999 compile every matched function exactly as agbcc does; `cse.c` of 1 Aug 1998 changes 5 matched functions.
 
 ## Probes
 
