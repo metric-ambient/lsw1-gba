@@ -238,6 +238,9 @@
 0x03006F94 data  gUnknown_03006F94
 0x03006FA4 data  gUnknown_03006FA4
 0x03006FB0 data  gUnknown_03006FB0
+0x03006FCC data  gUnknown_03006FCC
+0x03006FD0 data  gUnknown_03006FD0
+0x03006FD2 data  gUnknown_03006FD2
 0x03006FD4 data  gUnknown_03006FD4
 0x03007014 data  gUnknown_03007014
 0x0300701C data  gUnknown_0300701C
