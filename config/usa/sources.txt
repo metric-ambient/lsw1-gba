@@ -275,6 +275,7 @@ src/auto/sub_08009A28.c sub_08009A28
 src/auto/sub_08009A58.c sub_08009A58
 src/auto/sub_08009B38.c sub_08009B38
 src/auto/sub_08009C00.c sub_08009C00
+src/auto/sub_08009C60.c sub_08009C60
 src/auto/sub_08009E5C.c sub_08009E5C
 src/auto/sub_08009ED8.c sub_08009ED8
 src/auto/sub_08009F40.c sub_08009F40
