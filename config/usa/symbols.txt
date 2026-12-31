@@ -106,6 +106,7 @@
 0x030031C8 data  gUnknown_030031C8
 0x030031D0 data  gUnknown_030031D0
 0x030031D4 data  gUnknown_030031D4
+0x030031D8 data  gUnknown_030031D8
 0x03003250 data  gUnknown_03003250
 0x03003290 data  gUnknown_03003290
 0x030032D0 data  gUnknown_030032D0
