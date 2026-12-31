@@ -7,6 +7,7 @@ src/auto/sub_080001F8.c sub_080001F8
 src/auto/sub_08000234.c sub_08000234
 src/auto/sub_080002E4.c sub_080002E4
 src/auto/sub_08000350.c sub_08000350
+src/auto/sub_0800037C.c sub_0800037C
 src/auto/sub_08000494.c sub_08000494
 src/auto/sub_080004C0.c sub_080004C0
 src/auto/sub_080004F8.c sub_080004F8
