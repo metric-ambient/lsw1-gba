@@ -1432,6 +1432,7 @@ src/auto/sub_0802FB54.c sub_0802FB54
 src/auto/sub_0802FB9C.c sub_0802FB9C
 src/auto/sub_0802FD3C.c sub_0802FD3C
 src/auto/sub_0802FF18.c sub_0802FF18
+src/auto/sub_0802FF68.c sub_0802FF68
 src/auto/sub_0802FFEC.c sub_0802FFEC
 src/auto/sub_080300D8.c sub_080300D8
 src/auto/sub_080301AC.c sub_080301AC
