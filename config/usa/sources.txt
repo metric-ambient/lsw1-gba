@@ -980,6 +980,7 @@ src/auto/sub_0801E430.c sub_0801E430
 src/auto/sub_0801E458.c sub_0801E458
 src/auto/sub_0801E4C4.c sub_0801E4C4
 src/auto/sub_0801E4F4.c sub_0801E4F4
+src/auto/sub_0801E530.c sub_0801E530
 src/auto/sub_0801E5B0.c sub_0801E5B0
 src/auto/sub_0801E5E8.c sub_0801E5E8
 src/auto/sub_0801E658.c sub_0801E658
