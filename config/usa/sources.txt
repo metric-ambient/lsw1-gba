@@ -716,6 +716,7 @@ src/auto/sub_08015740.c sub_08015740
 src/auto/sub_080157AC.c sub_080157AC
 src/auto/sub_08015810.c sub_08015810
 src/auto/sub_08015874.c sub_08015874
+src/auto/sub_080158B4.c sub_080158B4
 src/auto/sub_08015930.c sub_08015930
 src/auto/sub_0801597C.c sub_0801597C
 src/auto/sub_080159C8.c sub_080159C8
