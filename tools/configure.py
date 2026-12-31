@@ -84,6 +84,8 @@ def plan_link(manifest_lines: list, sources: list):
         for name in sorted({function_of[w] for _label, _addr, words in blocks for w in words}):
             function_tables.setdefault(name, []).append(path)
         owner_of.update((label, c) for label, _addr, _words in blocks)
+        # The labels stay defined at their ROM addresses: C elsewhere may reach data next to a table through them.
+        aliases.extend(f'{label} = 0x{addr:08X};' for label, addr, _words in blocks)
     for c, idx in tables_of.items():
         if idx != list(range(idx[0], idx[0] + len(idx))):
             raise SystemExit(f'configure: {c}: its switch tables are not contiguous in ROM data; '
