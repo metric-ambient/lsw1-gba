@@ -44,6 +44,8 @@ KNOWN = {
 }
 NOT_STARTS = {
     0x08000140,  # crt0's closing `b _start`, after the bx to AgbMain
+    # far-jump (`bl`) targets inside sub_08039654, whose body runs to 0x0803A98C
+    0x0803A75E, 0x0803A7A2, 0x0803A954, 0x0803A95A, 0x0803A964, 0x0803A978, 0x0803A97A,
 }
 CALL_VIA = 0x08047A40  # libgcc _call_via_r0.._call_via_lr, 4 bytes each
 CALL_VIA_REGS = ['r0', 'r1', 'r2', 'r3', 'r4', 'r5', 'r6', 'r7', 'r8', 'r9', 'sl', 'fp', 'ip', 'sp', 'lr']

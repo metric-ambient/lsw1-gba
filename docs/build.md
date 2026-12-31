@@ -42,8 +42,9 @@ functions' `asm/code/<name>.s` from the link and links the C object at the first
 (`\t.align\t2, 0`, the pad agbcc leaves to the assembler) -> `as`. The judge compiles with the same steps
 (`project.compile_c`), so a judge match and the ROM build see the same object.
 
-- Alignment: an agbcc object starts 4-aligned, so a function at a 2-mod-4 address cannot be C yet (4 of 1965
-  game functions). configure.py and the judge's `prepare` refuse it.
+- Alignment: an agbcc object starts 4-aligned, so a function at a 2-mod-4 address cannot be C on its own.
+  configure.py and the judge's `prepare` refuse it. None of the game functions starts at one: the far-jump
+  (`bl`) targets inside a long function are not function starts (`NOT_STARTS` in `tools/disasm.py`).
 - Names: C must use `config/usa/symbols.txt` names. A RAM global the asm reaches only by address is named
   `gUnknown_XXXXXXXX` (an address outside every segment). The workspace `integrate_one.py` adds it to symbols.txt
   as `data`, and configure.py defines it in the generated `build/usa/c_symbols.ld`, with the Thumb aliases
