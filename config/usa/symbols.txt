@@ -120,6 +120,7 @@
 0x03003428 data  gUnknown_03003428
 0x0300342C data  gUnknown_0300342C
 0x03003430 data  gKeyState
+0x03003468 data  gUnknown_03003468
 0x030034A4 data  gUnknown_030034A4
 0x030034A8 data  gIntrTable
 0x030034DC data  gIntrMainBuf
