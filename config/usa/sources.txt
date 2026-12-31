@@ -1698,6 +1698,7 @@ src/auto/sub_08040DCC.c sub_08040DCC
 src/auto/sub_08040E9C.c sub_08040E9C
 src/auto/sub_08040FB0.c sub_08040FB0
 src/auto/sub_0804127C.c sub_0804127C
+src/auto/sub_080412E4.c sub_080412E4
 src/auto/sub_080413D4.c sub_080413D4
 src/auto/sub_0804144C.c sub_0804144C
 src/auto/sub_080414F4.c sub_080414F4
