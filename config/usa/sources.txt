@@ -810,6 +810,7 @@ src/auto/sub_080175D0.c sub_080175D0
 src/auto/SeedRandom.c SeedRandom
 src/auto/RandomGenerate.c RandomGenerate
 src/auto/Random.c Random
+src/auto/sub_08017830.c sub_08017830
 src/auto/sub_080178A0.c sub_080178A0
 src/auto/sub_08017918.c sub_08017918
 src/auto/sub_08017948.c sub_08017948
