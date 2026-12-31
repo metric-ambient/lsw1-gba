@@ -41,7 +41,9 @@ data   0x080484B8 0x080484DC          # switch table of sub_0800DFFC (C: its .ro
 data   0x080484DC 0x08048500          # switch table of sub_0800E0AC (C: its .rodata)
 data   0x08048500 0x08048588
 data   0x08048588 0x080485A0          # switch table of sub_0800E390 (C: its .rodata)
-data   0x080485A0 0x08EBF030
+data   0x080485A0 0x0804BE84
+data   0x0804BE84 0x0804BE9C          # switch table of sub_080149D4 (C: its .rodata)
+data   0x0804BE9C 0x08EBF030
 
 data   0x03000000 0x030001D0          # IWRAM: zeros, then a ROM pointer table
 arm    0x030001D0 0x03002084          # IWRAM code: IRQ helpers, intr_main, Krawall mixer
