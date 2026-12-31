@@ -1206,6 +1206,7 @@ src/auto/sub_08025914.c sub_08025914
 src/auto/sub_080259A0.c sub_080259A0
 src/auto/sub_08025A00.c sub_08025A00
 src/auto/sub_08025A70.c sub_08025A70
+src/auto/sub_08025B4C.c sub_08025B4C
 src/auto/sub_08025C54.c sub_08025C54
 src/auto/sub_08026040.c sub_08026040
 src/auto/sub_0802608C.c sub_0802608C
