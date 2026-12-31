@@ -776,6 +776,7 @@ src/auto/sub_0801607C.c sub_0801607C
 src/auto/sub_080160BC.c sub_080160BC
 src/auto/sub_08016108.c sub_08016108
 src/auto/sub_08016144.c sub_08016144
+src/auto/sub_08016164.c sub_08016164
 src/auto/sub_080169F8.c sub_080169F8
 src/auto/sub_08016A60.c sub_08016A60
 src/auto/sub_08016AD8.c sub_08016AD8
