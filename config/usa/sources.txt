@@ -506,6 +506,7 @@ src/auto/sub_0800F4A4.c sub_0800F4A4
 src/auto/sub_0800F4CC.c sub_0800F4CC
 src/auto/sub_0800F548.c sub_0800F548
 src/auto/sub_0800F5B0.c sub_0800F5B0
+src/auto/sub_0800F790.c sub_0800F790
 src/auto/sub_0800F81C.c sub_0800F81C
 src/auto/sub_0800F8CC.c sub_0800F8CC
 src/auto/sub_0800F8EC.c sub_0800F8EC
