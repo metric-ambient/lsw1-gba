@@ -1694,6 +1694,7 @@ src/auto/sub_0803AAAC.c sub_0803AAAC
 src/auto/sub_0803AAD8.c sub_0803AAD8
 src/auto/sub_0803AB14.c sub_0803AB14
 src/auto/sub_0803AB34.c sub_0803AB34
+src/auto/sub_0803ABE0.c sub_0803ABE0
 src/auto/sub_0803AF10.c sub_0803AF10
 src/auto/sub_0803AFA4.c sub_0803AFA4
 src/auto/sub_0803B02C.c sub_0803B02C
