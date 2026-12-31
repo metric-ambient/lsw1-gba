@@ -419,6 +419,7 @@ src/auto/sub_0800D290.c sub_0800D290
 src/auto/sub_0800D334.c sub_0800D334
 src/auto/sub_0800D358.c sub_0800D358
 src/auto/sub_0800D3A8.c sub_0800D3A8
+src/auto/sub_0800D3CC.c sub_0800D3CC
 src/auto/sub_0800D408.c sub_0800D408
 src/auto/sub_0800D478.c sub_0800D478
 src/auto/sub_0800D4A8.c sub_0800D4A8
