@@ -290,6 +290,7 @@ src/auto/sub_0800A160.c sub_0800A160
 src/auto/sub_0800A1A8.c sub_0800A1A8
 src/auto/sub_0800A200.c sub_0800A200
 src/auto/sub_0800A258.c sub_0800A258
+src/auto/sub_0800A2AC.c sub_0800A2AC
 src/auto/sub_0800A2E8.c sub_0800A2E8
 src/auto/sub_0800A32C.c sub_0800A32C
 src/auto/sub_0800A370.c sub_0800A370
