@@ -491,6 +491,7 @@ src/auto/sub_0800E26C.c sub_0800E26C
 src/auto/sub_0800E2DC.c sub_0800E2DC
 src/auto/sub_0800E390.c sub_0800E390
 src/auto/sub_0800E410.c sub_0800E410
+src/auto/sub_0800E488.c sub_0800E488
 src/auto/sub_0800E508.c sub_0800E508
 src/auto/sub_0800E534.c sub_0800E534
 src/auto/sub_0800E58C.c sub_0800E58C
