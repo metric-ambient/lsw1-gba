@@ -61,6 +61,7 @@
 0x03002734 data  gUnknown_03002734
 0x03002738 data  gUnknown_03002738
 0x0300297C data  gUnknown_0300297C
+0x03002BB8 data  gUnknown_03002BB8
 0x03002BBC data  gUnknown_03002BBC
 0x03002BC0 data  gUnknown_03002BC0
 0x03002BC4 data  gUnknown_03002BC4
