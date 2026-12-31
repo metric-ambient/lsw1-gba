@@ -398,6 +398,7 @@ src/auto/sub_0800CD20.c sub_0800CD20
 src/auto/sub_0800CD70.c sub_0800CD70
 src/auto/sub_0800CDAC.c sub_0800CDAC
 src/auto/sub_0800CDD4.c sub_0800CDD4
+src/auto/sub_0800CDFC.c sub_0800CDFC
 src/auto/sub_0800CE3C.c sub_0800CE3C
 src/auto/sub_0800CE88.c sub_0800CE88
 src/auto/sub_0800CEEC.c sub_0800CEEC
