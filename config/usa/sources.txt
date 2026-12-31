@@ -996,6 +996,7 @@ src/auto/sub_0801E96C.c sub_0801E96C
 src/auto/sub_0801E9C0.c sub_0801E9C0
 src/auto/sub_0801E9E0.c sub_0801E9E0
 src/auto/sub_0801EA10.c sub_0801EA10
+src/auto/sub_0801EA40.c sub_0801EA40
 src/auto/sub_0801EABC.c sub_0801EABC
 src/auto/sub_0801EB1C.c sub_0801EB1C
 src/auto/sub_0801EB68.c sub_0801EB68
