@@ -321,6 +321,7 @@ src/auto/sub_0800A4E4.c sub_0800A4E4
 src/auto/sub_0800A550.c sub_0800A550
 src/auto/sub_0800A584.c sub_0800A584
 src/auto/sub_0800A61C.c sub_0800A61C
+src/auto/sub_0800A680.c sub_0800A680
 src/auto/sub_0800A838.c sub_0800A838
 src/auto/sub_0800A868.c sub_0800A868
 src/auto/sub_0800A8B0.c sub_0800A8B0
