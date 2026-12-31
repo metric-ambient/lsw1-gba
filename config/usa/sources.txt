@@ -951,6 +951,7 @@ src/auto/sub_0801D858.c sub_0801D858
 src/auto/sub_0801D8D4.c sub_0801D8D4
 src/auto/sub_0801D910.c sub_0801D910
 src/auto/sub_0801D96C.c sub_0801D96C
+src/auto/sub_0801D9AC.c sub_0801D9AC
 src/auto/sub_0801DB1C.c sub_0801DB1C
 src/auto/sub_0801DCDC.c sub_0801DCDC
 src/auto/sub_0801DD0C.c sub_0801DD0C
