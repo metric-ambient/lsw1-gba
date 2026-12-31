@@ -1656,6 +1656,7 @@ src/auto/sub_0803F058.c sub_0803F058
 src/auto/sub_0803F108.c sub_0803F108
 src/auto/sub_0803F140.c sub_0803F140
 src/auto/sub_0803F1DC.c sub_0803F1DC
+src/auto/sub_0803F244.c sub_0803F244
 src/auto/sub_0803F2F0.c sub_0803F2F0
 src/auto/sub_0803F32C.c sub_0803F32C
 src/auto/sub_0803F378.c sub_0803F378
