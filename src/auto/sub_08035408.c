@@ -12,7 +12,7 @@ void sub_08035408(void *arg)
     if (h == 15)
         v = 0;
     else {
-        int t = sub_08047BE4(h << 16, 15);
+        int t = __udivsi3(h << 16, 15);
         v = 5 - (int)((unsigned int)(t * 6) >> 16);
     }
     if ((unsigned int)v <= 5)

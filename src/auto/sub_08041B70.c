@@ -50,7 +50,7 @@ void sub_08041B70(struct Sub41B70 *arg0)
         } else if (arg0->unk19 != gUnknown_03006B1C.unk2A2) {
             arg0->unk19 = gUnknown_03006B1C.unk2A2;
             sub_0803F544((struct UnkStruct_0803F544 *)arg0->unk10,
-                gUnknown_080709B8[(unsigned char)sub_08047BE4(arg0->unk19, 10)], 2);
+                gUnknown_080709B8[(unsigned char)__udivsi3(arg0->unk19, 10)], 2);
             arg0->unk10->unk4 |= 0x02000010;
             sub_0803F544((struct UnkStruct_0803F544 *)arg0->unk14,
                 gUnknown_080709B8[(unsigned char)sub_08047C5C(arg0->unk19, 10)], 2);

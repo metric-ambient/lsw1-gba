@@ -29,7 +29,7 @@ void sub_08041C6C(struct Sub08041C6C *arg)
     arg->unk4->unk4 |= 0x02000010;
     sub_0803F544(arg->unkC, gUnknown_08070988[11], 2);
     arg->unkC->unk4 |= 0x02000010;
-    sub_0803F544(arg->unk10, gUnknown_08070988[(unsigned char)sub_08047BE4(arg->unk19, 10)], 2);
+    sub_0803F544(arg->unk10, gUnknown_08070988[(unsigned char)__udivsi3(arg->unk19, 10)], 2);
     arg->unk10->unk4 |= 0x02000010;
     sub_0803F544(arg->unk14, gUnknown_08070988[(unsigned char)sub_08047C5C(arg->unk19, 10)], 2);
     arg->unk14->unk4 |= 0x02000010;

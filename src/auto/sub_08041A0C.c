@@ -24,7 +24,7 @@ extern unsigned int sub_0802D28C(int arg0, int arg1, int arg2, int arg3);
 extern void sub_080157AC(unsigned int);
 extern void sub_08000BF4(unsigned int arg0, const void *arg1);
 extern void sub_08015A70(unsigned int, unsigned int, unsigned int);
-extern int sub_08047BE4(int, int);
+extern int __udivsi3(int, int);
 extern unsigned int sub_08047C5C(unsigned int, unsigned int);
 
 void sub_08041A0C(struct Counter *p)
@@ -41,7 +41,7 @@ void sub_08041A0C(struct Counter *p)
     sub_08015A70(p->unk8, gUnknown_0807126C[gUnknown_08071658[gUnknown_03006B1C[0x2a1]]], 0);
     p->unkC = sub_0802D3AC(gUnknown_08070958[11], 2, 0x1a, 0x10, 0x7b);
     ((unsigned int *)p->unkC)[1] |= 0x02000010;
-    p->unk10 = sub_0802D3AC(gUnknown_08070958[(unsigned char)sub_08047BE4(p->unk19, 10)], 2, 0x1b, 0x10, 0x7f);
+    p->unk10 = sub_0802D3AC(gUnknown_08070958[(unsigned char)__udivsi3(p->unk19, 10)], 2, 0x1b, 0x10, 0x7f);
     p->unk14 = sub_0802D3AC(gUnknown_08070958[(unsigned char)sub_08047C5C(p->unk19, 10)], 2, 0x1c, 0x10, 0x83);
     ((unsigned int *)p->unk10)[1] |= 0x02000010;
     ((unsigned int *)p->unk14)[1] |= 0x02000010;

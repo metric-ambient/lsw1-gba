@@ -1313,7 +1313,7 @@ void ObjAffineSet(void *, void *, int, int);
 void VBlankIntrWait(void);
 char *sub_08047968(const char *, int);
 unsigned int strlen(const char *);
-int sub_08047BE4(int, int);
+int __udivsi3(int, int);
 unsigned int sub_08047C5C(unsigned int, unsigned int);
 int sub_03000BA4_veneer(int, int);
 int sub_08043C3C_from_thumb(int, int);

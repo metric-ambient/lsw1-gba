@@ -32,10 +32,10 @@ void sub_0802539C(void)
     sub_0801E458(0);
     sub_0801E224();
     opt = gUnknown_03006AD4;
-    q = sub_08047BE4(gUnknown_03004980.unk9, 25);
+    q = __udivsi3(gUnknown_03004980.unk9, 25);
     n = 0;
     opt[0] = q;
-    opt[1] = sub_08047BE4(gUnknown_03004980.unk8, 12);
+    opt[1] = __udivsi3(gUnknown_03004980.unk8, 12);
     opt[2] = gUnknown_03004980.unkD_7;
     opt[3] = gUnknown_03004980.unkD_6;
     gUnknown_0300368C[4] = n;

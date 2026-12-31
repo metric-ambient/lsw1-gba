@@ -28,7 +28,7 @@ void sub_08041994(struct Sub08041994 *arg)
     if (a == b)
         idx = v - 1;
     else
-        idx = (unsigned int)(v * sub_08047BE4(a << 16, b)) >> 16;
+        idx = (unsigned int)(v * __udivsi3(a << 16, b)) >> 16;
     sub_0803F544(arg->ptr, gUnknown_080715B4[idx], 2);
     arg->unk8 = *(unsigned short *)(gUnknown_0300340C + 0xEC);
 }

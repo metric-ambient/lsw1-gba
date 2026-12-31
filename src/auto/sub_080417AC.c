@@ -1,4 +1,4 @@
-int sub_08047BE4(int, int);
+int __udivsi3(int, int);
 
 struct Hud {
     unsigned int unk0;
@@ -43,7 +43,7 @@ void sub_080417AC(struct Hud *hud)
     else if (hp == 0)
         fill = 0;
     else
-        fill = ((unsigned int)(sub_08047BE4(hp << 16, gUnknown_0300340C->unkDA) * halves) >> 16) + 1;
+        fill = ((unsigned int)(__udivsi3(hp << 16, gUnknown_0300340C->unkDA) * halves) >> 16) + 1;
     for (i = 0; i < count; i++) {
         ((struct Icon *)hud->icons[i])->unk4 &= ~0x10;
         if (fill <= 0) {

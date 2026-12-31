@@ -41,7 +41,7 @@ void sub_08017C38(void)
     sub_0802C2F8();
     v = p->unk_3C - base;
     p->unk_44 = v;
-    p->unk_48 = sub_08047BE4(v * 100, 160);
+    p->unk_48 = __udivsi3(v * 100, 160);
     buf[79] = 0;
     buf[79] = -sub_08018028(buf, 160);
 }

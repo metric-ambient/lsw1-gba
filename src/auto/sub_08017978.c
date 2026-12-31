@@ -35,5 +35,5 @@ void sub_08017978(void)
     sub_0802C198();
     v = p->unk_3C - p->unk_10;
     p->unk_44 = v;
-    p->unk_48 = sub_08047BE4(v * 100, 160);
+    p->unk_48 = __udivsi3(v * 100, 160);
 }

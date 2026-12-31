@@ -49,7 +49,7 @@ void sub_08035480(struct Obj *obj)
     if (hp == max)
         frame = 10;
     else
-        frame = (unsigned int)(sub_08047BE4(hp << 16, max) * 11) >> 16;
+        frame = (unsigned int)(__udivsi3(hp << 16, max) * 11) >> 16;
     SetFrameClamped(obj, frame, 11);
     if ((obj->unk68->unk58 & 2) || obj->unk68->unkE2 == 0x19)
         sub_08000494(obj);

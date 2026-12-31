@@ -2409,7 +2409,7 @@
 0x08047A7C thumb __divsi3
 0x08047B10 thumb __div0
 0x08047B14 thumb __modsi3
-0x08047BE4 thumb sub_08047BE4
+0x08047BE4 thumb __udivsi3
 0x08047C5C thumb sub_08047C5C
 0x08047D1C thumb sub_080441E4_from_thumb
 0x08047D24 thumb sub_03000BA4_veneer
