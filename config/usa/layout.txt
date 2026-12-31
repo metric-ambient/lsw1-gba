@@ -30,7 +30,9 @@ thumb  0x08047D5C 0x08047D9C          # long-call stubs to IWRAM
 data   0x08047D9C 0x08047FFC          # ROM data
 data   0x08047FFC 0x0804801C          # switch table of sub_08001630 (C: its .rodata)
 data   0x0804801C 0x08048068          # switch table of sub_080021E8 (C: its .rodata)
-data   0x08048068 0x08EBF030
+data   0x08048068 0x080481A4
+data   0x080481A4 0x080481E4          # switch table of sub_08008994 (C: its .rodata)
+data   0x080481E4 0x08EBF030
 
 data   0x03000000 0x030001D0          # IWRAM: zeros, then a ROM pointer table
 arm    0x030001D0 0x03002084          # IWRAM code: IRQ helpers, intr_main, Krawall mixer
