@@ -1001,6 +1001,7 @@ src/auto/sub_0801EABC.c sub_0801EABC
 src/auto/sub_0801EB1C.c sub_0801EB1C
 src/auto/sub_0801EB68.c sub_0801EB68
 src/auto/sub_0801EBA8.c sub_0801EBA8
+src/auto/sub_0801EBF0.c sub_0801EBF0
 src/auto/sub_0801EC20.c sub_0801EC20
 src/auto/sub_0801EC48.c sub_0801EC48
 src/auto/sub_0801ECD0.c sub_0801ECD0
