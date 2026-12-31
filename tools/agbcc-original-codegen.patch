@@ -1,0 +1,395 @@
+Restores two code-generation behaviors of the game's compiler in pret/agbcc at
+da598c1d918402c42c0c0d7128ba14567f3175e9 (why and evidence: docs/compiler.md):
+- gcc/gcse.c: the memory tracking of FSF egcs-1.1.x and gcc-2.95 (mem_set_in_block, mem_first_set,
+  mem_last_set): a store or a call in a basic block kills every memory expression of that block. agbcc has
+  the Cygnus change of 1999-01-16 (gcc_arm/ChangeLog.Cygnus) that replaced it with modify_mem_list and
+  alias analysis. The restored code is gcc/gcse.c of gcc-2.95 (the same in egcs-1.1.2), in agbcc's style.
+- gcc/telf.h: JUMP_TABLES_IN_TEXT_SECTION 0, so switch jump tables go to .rodata.
+Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0). Applied by tools/setup_agbcc.sh.
+
+diff --git a/gcc/gcse.c b/gcc/gcse.c
+index 9c82ab6..705e762 100755
+--- a/gcc/gcse.c
++++ b/gcc/gcse.c
+@@ -444,10 +444,6 @@ static int reg_set_table_size;
+ /* Amount to grow `reg_set_table' by when it's full.  */
+ #define REG_SET_TABLE_SLOP 100
+ 
+-/* Array, indexed by basic block number for a list of insns which modify
+-   memory within that block.  */
+-static rtx *modify_mem_list;
+-
+ /* Bitmap containing one bit for each register in the program.
+    Used when performing GCSE to track which registers have been set since
+    the start of the basic block.  */
+@@ -460,6 +456,15 @@ static sbitmap reg_set_bitmap;
+    gcse) and it's currently not easy to realloc sbitmap vectors.  */
+ static sbitmap *reg_set_in_block;
+ 
++/* For each block, non-zero if memory is set in that block.
++   This is computed during hash table computation and is used by
++   expr_killed_p and compute_transp.
++   ??? Handling of memory is very simple, we don't make any attempt
++   to optimize things (later).
++   ??? This can be computed by compute_sets since the information
++   doesn't change.  */
++static char *mem_set_in_block;
++
+ /* Various variables for statistics gathering.  */
+ 
+ /* Memory used in a pass.
+@@ -612,8 +617,6 @@ static int handle_avail_expr	      (rtx, struct expr *);
+ static int classic_gcse 	      (void);
+ static int one_classic_gcse_pass      (int);
+ 
+-static void mems_conflict_for_gcse_p  (rtx, rtx);
+-static int load_killed_in_block_p     (int, int, rtx, int);
+ 
+ 
+ /* Entry point for global common subexpression elimination.
+@@ -706,9 +709,6 @@ gcse_main (f, file)
+   if (file)
+     dump_bb_data (file, s_preds, s_succs, 0);
+ 
+-  /* We need alias analysis.  */
+-  init_alias_analysis ();
+-
+   /* Record where pseudo-registers are set.
+      This data is kept accurate during each pass.
+      ??? We could also record hard-reg information here
+@@ -811,9 +811,6 @@ gcse_main (f, file)
+   /* Free storage allocated by find_basic_blocks.  */
+   free_basic_block_vars (0);
+ 
+-  /* We are finished with alias analysis.  */
+-  end_alias_analysis ();
+-
+   /* Record where pseudo-registers are set.  */
+   return run_jump_opt_after_gcse;
+ }
+@@ -941,10 +938,7 @@ alloc_gcse_mem (f)
+ 
+   reg_set_in_block = (sbitmap *) sbitmap_vector_alloc (n_basic_blocks,
+ 					       max_gcse_regno);
+-
+-  /* Allocate array to keep a list of insns which modify memory in each
+-     basic block.  */
+-  modify_mem_list = (rtx *) gmalloc (n_basic_blocks * sizeof (rtx *));
++  mem_set_in_block = (char *) gmalloc (n_basic_blocks);
+ }
+ 
+ /* Free memory allocated by alloc_gcse_mem.  */
+@@ -958,7 +952,7 @@ free_gcse_mem ()
+   free (reg_set_bitmap);
+ 
+   free (reg_set_in_block);
+-  free (modify_mem_list);
++  free (mem_set_in_block);
+ }
+ 
+ 
+@@ -1190,6 +1184,15 @@ compute_sets (f)
+ static int *reg_first_set;
+ static int *reg_last_set;
+ 
++/* While computing "first/last set" info, this is the CUID of first/last insn
++   to set memory or -1 if not set.  `mem_last_set' is also used when
++   performing GCSE to record whether memory has been set since the beginning
++   of the block.
++   Note that handling of memory is very simple, we don't make any attempt
++   to optimize things (later).  */
++static int mem_first_set;
++static int mem_last_set;
++
+ /* Perform a quick check whether X, the source of a set, is something
+    we want to consider for GCSE.  */
+ 
+@@ -1215,94 +1218,6 @@ want_to_gcse_p (x)
+   return 1;
+ }
+ 
+-/* Used for communication between mems_conflict_for_gcse_p and
+-   load_killed_in_block_p.  Nonzero if mems_conflict_for_gcse_p finds a
+-   conflict between two memory references.  */
+-static int gcse_mems_conflict_p;
+-
+-/* Used for communication between mems_conflict_for_gcse_p and
+-   load_killed_in_block_p.  A memory reference for a load instruction,
+-   mems_conflict_for_gcse_p will see if a memory store conflicts with
+-   this memory load.  */
+-static rtx gcse_mem_operand;
+-
+-/* DEST is the output of an instruction.  If it is a memory reference, and
+-   possibly conflicts with the load found in gcse_mem_operand, then set
+-   gcse_mems_conflict_p to a nonzero value.  */
+-
+-static void
+-mems_conflict_for_gcse_p (dest, setter)
+-     rtx dest, setter;
+-{
+-  while (GET_CODE (dest) == SUBREG
+-         || GET_CODE (dest) == ZERO_EXTRACT
+-         || GET_CODE (dest) == SIGN_EXTRACT
+-         || GET_CODE (dest) == STRICT_LOW_PART)
+-    dest = XEXP (dest, 0);
+-
+-  /* If DEST is not a MEM, then it will not conflict with the load.  Note
+-     that function calls are assumed to clobber memory, but are handled
+-     elsewhere.  */
+-  if (GET_CODE (dest) != MEM)
+-    return;
+-
+-  if (true_dependence (dest, GET_MODE (dest), gcse_mem_operand,
+-		       rtx_addr_varies_p))
+-    gcse_mems_conflict_p = 1;
+-}
+-
+-/* Return nonzero if the expression in X (a memory reference) is killed
+-   in block BB before or after the insn with the CUID in UID_LIMIT.
+-   AVAIL_P is nonzero for kills after UID_LIMIT, and zero for kills
+-   before UID_LIMIT.
+-
+-   To check the entire block, set UID_LIMIT to max_uid + 1 and
+-   AVAIL_P to 0.  */
+-
+-static int
+-load_killed_in_block_p (bb, uid_limit, x, avail_p)
+-     int bb;
+-     int uid_limit;
+-     rtx x;
+-     int avail_p;
+-{
+-  rtx list_entry = modify_mem_list[bb];
+-  while (list_entry)
+-    {
+-      rtx setter;
+-      /* Ignore entries in the list that do not apply.  */
+-      if ((avail_p
+-	   && INSN_CUID (XEXP (list_entry, 0)) < uid_limit)
+-	  || (! avail_p
+-	      && INSN_CUID (XEXP (list_entry, 0)) > uid_limit))
+-        {
+-	  list_entry = XEXP (list_entry, 1);
+-	  continue;
+-	}
+-
+-      setter = XEXP (list_entry, 0);
+-
+-      /* If SETTER is a call everything is clobbered.  Note that calls
+-         to pure functions are never put on the list, so we need not
+-         worry about them.  */
+-      if (GET_CODE (setter) == CALL_INSN)
+-        return 1;
+-
+-      /* SETTER must be an INSN of some kind that sets memory.  Call
+-         note_stores to examine each hunk of memory that is modified. 
+-
+-         The note_stores interface is pretty limited, so we have to
+-         communicate via global variables.  Yuk.  */
+-      gcse_mem_operand = x;
+-      gcse_mems_conflict_p = 0;
+-      note_stores (PATTERN (setter), mems_conflict_for_gcse_p);
+-      if (gcse_mems_conflict_p)
+-        return 1;
+-      list_entry = XEXP (list_entry, 1);
+-    }
+-  return 0;
+-}
+-
+ /* Return non-zero if the operands of expression X are unchanged from the
+    start of INSN's basic block up to but not including INSN (if AVAIL_P == 0),
+    or from INSN to the end of INSN's basic block (if AVAIL_P != 0).  */
+@@ -1334,12 +1249,18 @@ oprs_unchanged_p (x, insn, avail_p)
+ 		|| reg_first_set[REGNO (x)] >= INSN_CUID (insn));
+ 
+     case MEM:
+-      if (load_killed_in_block_p (BLOCK_NUM (insn), INSN_CUID (insn),
+-				  x, avail_p))
+-	return 0;
+-
+-      /* There is no conflict for the memory locations.  Now check that the
+-	 address itself has not changed.  */
++      if (avail_p)
++	{
++	  if (mem_last_set != NEVER_SET
++	      && mem_last_set >= INSN_CUID (insn))
++	    return 0;
++	}
++      else
++	{
++	  if (mem_first_set != NEVER_SET
++	      && mem_first_set < INSN_CUID (insn))
++	    return 0;
++	}
+       x = XEXP (x, 0);
+       goto repeat;
+ 
+@@ -2125,16 +2046,16 @@ record_last_reg_set_info (insn, regno)
+   SET_BIT (reg_set_in_block[BLOCK_NUM (insn)], regno);
+ }
+ 
+-/* Record memory modification information for INSN.  We do not actually care
+-   about the memory location(s) that are set, or even how they are set (consider
+-   a CALL_INSN).  We merely need to record which insns modify memory.  */
++/* Record memory first/last/block set information for INSN.  */
+ 
+ static void
+ record_last_mem_set_info (insn)
+      rtx insn;
+ {
+-  modify_mem_list[BLOCK_NUM (insn)]
+-    = gen_rtx_INSN_LIST (VOIDmode, insn, modify_mem_list[BLOCK_NUM (insn)]);
++  if (mem_first_set == NEVER_SET)
++    mem_first_set = INSN_CUID (insn);
++  mem_last_set = INSN_CUID (insn);
++  mem_set_in_block[BLOCK_NUM (insn)] = 1;
+ }
+ 
+ /* Used for communicating between next two routines.  */
+@@ -2188,7 +2109,7 @@ compute_hash_table (set_p)
+      ??? This isn't needed during const/copy propagation, but it's cheap to
+      compute.  Later.  */
+   sbitmap_vector_zero (reg_set_in_block, n_basic_blocks);
+-  zero_memory ((rtx *) modify_mem_list, n_basic_blocks * sizeof (rtx *));
++  zero_memory ((char *) mem_set_in_block, n_basic_blocks);
+ 
+   /* Some working arrays used to track first and last set in each block.  */
+   /* ??? One could use alloca here, but at some size a threshold is crossed
+@@ -2205,11 +2126,13 @@ compute_hash_table (set_p)
+ 
+       /* First pass over the instructions records information used to
+ 	 determine when registers and memory are first and last set.
+-	 ??? The hard-reg reg_set_in_block computation could be moved to
+-	 compute_sets since they currently don't change.  */
++	 ??? The mem_set_in_block and hard-reg reg_set_in_block computation
++	 could be moved to compute_sets since they currently don't change.  */
+ 
+       for (i = 0; i < max_gcse_regno; i++)
+ 	reg_first_set[i] = reg_last_set[i] = NEVER_SET;
++      mem_first_set = NEVER_SET;
++      mem_last_set = NEVER_SET;
+ 
+       for (insn = BLOCK_HEAD (bb);
+ 	   insn && insn != NEXT_INSN (BLOCK_END (bb));
+@@ -2421,7 +2344,7 @@ reset_opr_set_tables ()
+   /* Also keep a record of the last instruction to modify memory.
+      For now this is very trivial, we only record whether any memory
+      location has been modified.  */
+-  zero_memory ((char *)modify_mem_list, n_basic_blocks * sizeof (rtx *));
++  mem_last_set = 0;
+ }
+ 
+ /* Return non-zero if the operands of X are not set before INSN in
+@@ -2456,11 +2379,8 @@ repeat:
+       return 1;
+ 
+     case MEM:
+-      if (load_killed_in_block_p (BLOCK_NUM (insn), INSN_CUID (insn), x, 0))
++      if (mem_last_set != 0)
+ 	return 0;
+-
+-      /* There is no conflict for the memory locations.  Now check that the
+-	 address itself has not changed.  */
+       x = XEXP (x, 0);
+       goto repeat;
+ 
+@@ -2510,8 +2430,7 @@ static void
+ mark_call (insn)
+      rtx insn;
+ {
+-  if (! CONST_CALL_P (insn))
+-    record_last_mem_set_info (insn);
++  mem_last_set = INSN_CUID (insn);
+ }
+ 
+ /* Mark things set by a SET.  */
+@@ -2531,7 +2450,7 @@ mark_set (pat, insn)
+   if (GET_CODE (dest) == REG)
+     SET_BIT (reg_set_bitmap, REGNO (dest));
+   else if (GET_CODE (dest) == MEM)
+-    record_last_mem_set_info (insn);
++    mem_last_set = INSN_CUID (insn);
+ 
+   if (GET_CODE (SET_SRC (pat)) == CALL)
+     mark_call (insn);
+@@ -2551,7 +2470,7 @@ mark_clobber (pat, insn)
+   if (GET_CODE (clob) == REG)
+     SET_BIT (reg_set_bitmap, REGNO (clob));
+   else
+-    record_last_mem_set_info (insn);
++    mem_last_set = INSN_CUID (insn);
+ }
+ 
+ /* Record things set by INSN.
+@@ -2828,11 +2747,8 @@ expr_killed_p (x, bb)
+       return TEST_BIT (reg_set_in_block[bb], REGNO (x));
+ 
+     case MEM:
+-      if (load_killed_in_block_p (bb, get_max_uid () + 1, x, 0))
++      if (mem_set_in_block[bb])
+ 	return 1;
+-
+-      /* There is no conflict for the memory locations.  Now check that the
+-	 address itself has not changed.  */
+       x = XEXP (x, 0);
+       goto repeat;
+ 
+@@ -3535,35 +3451,17 @@ compute_transp (x, indx, bmap, set_p)
+       }
+ 
+     case MEM:
+-      for (bb = 0; bb < n_basic_blocks; bb++)
++      if (set_p)
+ 	{
+-	  rtx list_entry = modify_mem_list[bb];
+-
+-	  while (list_entry)
+-	    {
+-	      rtx mem;
+-	      if (GET_CODE (XEXP (list_entry, 0)) == CALL_INSN)
+-		{
+-		  if (set_p)
+-		    SET_BIT (bmap[bb], indx);
+-		  else
+-		    RESET_BIT (bmap[bb], indx);
+-		  break;
+-		}
+-	      if (GET_CODE (PATTERN (XEXP (list_entry, 0))) == CLOBBER)
+-	        mem = PATTERN (XEXP (list_entry, 0));
+-	      else
+-	        mem = SET_DEST (PATTERN (XEXP (list_entry, 0)));
+-	      if (true_dependence (mem, GET_MODE (mem), x, rtx_addr_varies_p))
+-		{
+-		  if (set_p)
+-		    SET_BIT (bmap[bb], indx);
+-		  else
+-		    RESET_BIT (bmap[bb], indx);
+-		  break;
+-		}
+-	      list_entry = XEXP (list_entry, 1);
+-	    }
++	  for (bb = 0; bb < n_basic_blocks; bb++)
++	    if (mem_set_in_block[bb])
++	      SET_BIT (bmap[bb], indx);
++	}
++      else
++	{
++	  for (bb = 0; bb < n_basic_blocks; bb++)
++	    if (mem_set_in_block[bb])
++	      RESET_BIT (bmap[bb], indx);
+ 	}
+       x = XEXP (x, 0);
+       goto repeat;
+diff --git a/gcc/telf.h b/gcc/telf.h
+index 1b491b8..4328a4d 100755
+--- a/gcc/telf.h
++++ b/gcc/telf.h
+@@ -84,7 +84,7 @@ do {								  \
+ /* Define this macro if jump tables (for `tablejump' insns) should be
+    output in the text section, along with the assembler instructions.
+    Otherwise, the readonly data section is used.  */
+-#define JUMP_TABLES_IN_TEXT_SECTION 1
++#define JUMP_TABLES_IN_TEXT_SECTION 0
+ 
+ #undef READONLY_DATA_SECTION
+ #define READONLY_DATA_SECTION	rdata_section
