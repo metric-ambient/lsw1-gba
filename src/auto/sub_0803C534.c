@@ -1,0 +1,20 @@
+#include "functions.h"
+
+struct UnkStruct_0803C534 {
+    int unk0;
+    unsigned short unk4;
+    unsigned short unk6;
+    unsigned char unk8;
+    unsigned char unk9;
+    unsigned char unkA;
+    unsigned char unkB;
+    unsigned char unkC;
+};
+
+void *sub_0803C534(void *arg)
+{
+    struct UnkStruct_0803C534 *ptr = arg;
+
+    return sub_0803BDB4(ptr->unk8 + 0x2c, ptr->unk4 << 16, ptr->unk6 << 16, ptr->unk9, ptr->unkA, 0,
+                       0x13, ptr->unkC, ptr->unkB);
+}
