@@ -404,6 +404,7 @@ src/auto/sub_0800C5A0.c sub_0800C5A0
 src/auto/sub_0800C638.c sub_0800C638
 src/auto/sub_0800C68C.c sub_0800C68C
 src/auto/sub_0800C6E0.c sub_0800C6E0
+src/auto/sub_0800C760.c sub_0800C760
 src/auto/sub_0800C7E0.c sub_0800C7E0
 src/auto/sub_0800C814.c sub_0800C814
 src/auto/sub_0800C840.c sub_0800C840
