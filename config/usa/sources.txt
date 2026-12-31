@@ -971,6 +971,7 @@ src/auto/sub_0801BE70.c sub_0801BE70
 src/auto/sub_0801BE94.c sub_0801BE94
 src/auto/sub_0801BEB8.c sub_0801BEB8
 src/auto/sub_0801BFB8.c sub_0801BFB8
+src/auto/sub_0801C0A4.c sub_0801C0A4
 src/auto/sub_0801C19C.c sub_0801C19C
 src/auto/sub_0801C1D8.c sub_0801C1D8
 src/auto/sub_0801C210.c sub_0801C210
