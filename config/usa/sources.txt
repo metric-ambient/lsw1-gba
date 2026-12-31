@@ -1508,6 +1508,7 @@ src/auto/sub_08036DA0.c sub_08036DA0
 src/auto/sub_08036E74.c sub_08036E74
 src/auto/sub_08036EA8.c sub_08036EA8
 src/auto/sub_08036FC8.c sub_08036FC8
+src/auto/sub_08037020.c sub_08037020
 src/auto/sub_080370C8.c sub_080370C8
 src/auto/sub_080371D8.c sub_080371D8
 src/auto/sub_08037208.c sub_08037208
