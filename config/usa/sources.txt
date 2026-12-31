@@ -1407,6 +1407,7 @@ src/auto/sub_0802E9E8.c sub_0802E9E8
 src/auto/sub_0802EAC8.c sub_0802EAC8
 src/auto/sub_0802EB38.c sub_0802EB38
 src/auto/sub_0802EC08.c sub_0802EC08
+src/auto/sub_0802EC50.c sub_0802EC50
 src/auto/sub_0802EF00.c sub_0802EF00
 src/auto/sub_0802EF6C.c sub_0802EF6C
 src/auto/sub_0802EFF4.c sub_0802EFF4
