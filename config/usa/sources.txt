@@ -1797,6 +1797,7 @@ src/auto/sub_0803FED8.c sub_0803FED8
 src/auto/sub_0803FF4C.c sub_0803FF4C
 src/auto/sub_0803FFC8.c sub_0803FFC8
 src/auto/sub_08040004.c sub_08040004
+src/auto/sub_08040158.c sub_08040158
 src/auto/sub_0804039C.c sub_0804039C
 src/auto/sub_08040410.c sub_08040410
 src/auto/sub_0804048C.c sub_0804048C
