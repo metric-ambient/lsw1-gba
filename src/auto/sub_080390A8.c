@@ -21,11 +21,11 @@ typedef struct
 
 void sub_080390A8(void *arg0)
 {
-    void *r4 = arg0;
-    void *r2 = gUnknown_03007014;
-    sub_08037548(r4, 10, r2, 0);
-    sub_08000F50(r4);
-    sub_080020FC(r4, 12);
-    *(unsigned int *)(r4 + 0x44) = ((Table *)gUnknown_0804FB00)->_10[*(unsigned char *)(r4 + 0xe0)].v;
-    sub_080013F4(r4 + 0x24, 0x80000000, *(unsigned char *)(r4 + 0x5f), *(void **)(r4 + 8));
+    void *obj = arg0;
+    void *data = gUnknown_03007014;
+    sub_08037548(obj, 10, data, 0);
+    sub_08000F50(obj);
+    sub_080020FC(obj, 12);
+    *(unsigned int *)(obj + 0x44) = ((Table *)gUnknown_0804FB00)->_10[*(unsigned char *)(obj + 0xe0)].v;
+    sub_080013F4(obj + 0x24, 0x80000000, *(unsigned char *)(obj + 0x5f), *(void **)(obj + 8));
 }
