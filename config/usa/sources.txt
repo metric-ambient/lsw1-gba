@@ -300,6 +300,7 @@ src/auto/sub_0800A46C.c sub_0800A46C
 src/auto/sub_0800A4A0.c sub_0800A4A0
 src/auto/sub_0800A4E4.c sub_0800A4E4
 src/auto/sub_0800A550.c sub_0800A550
+src/auto/sub_0800A584.c sub_0800A584
 src/auto/sub_0800A61C.c sub_0800A61C
 src/auto/sub_0800A838.c sub_0800A838
 src/auto/sub_0800A868.c sub_0800A868
