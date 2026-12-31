@@ -1590,6 +1590,7 @@ src/auto/sub_0803AF10.c sub_0803AF10
 src/auto/sub_0803AFA4.c sub_0803AFA4
 src/auto/sub_0803B02C.c sub_0803B02C
 src/auto/sub_0803B074.c sub_0803B074
+src/auto/sub_0803B0D4.c sub_0803B0D4
 src/auto/sub_0803B1E4.c sub_0803B1E4
 src/auto/sub_0803B39C.c sub_0803B39C
 src/auto/sub_0803B524.c sub_0803B524
