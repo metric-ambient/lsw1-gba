@@ -1694,6 +1694,7 @@ src/auto/sub_08040C90.c sub_08040C90
 src/auto/sub_08040CD0.c sub_08040CD0
 src/auto/sub_08040D24.c sub_08040D24
 src/auto/sub_08040D68.c sub_08040D68
+src/auto/sub_08040DCC.c sub_08040DCC
 src/auto/sub_08040FB0.c sub_08040FB0
 src/auto/sub_0804127C.c sub_0804127C
 src/auto/sub_080413D4.c sub_080413D4
