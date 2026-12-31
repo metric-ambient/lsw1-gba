@@ -67,7 +67,8 @@ data   0x0804EACC 0x0804EB14
 data   0x0804EB14 0x0804EB5C          # switch table of sub_08026ABC (C: its .rodata)
 data   0x0804EB5C 0x0804EBA4          # switch table of sub_08026B94 (C: its .rodata)
 data   0x0804EBA4 0x0804EBD8          # switch table of sub_08026C2C (C: its .rodata)
-data   0x0804EBD8 0x0804EFB8
+data   0x0804EBD8 0x0804EBEC          # switch table of sub_08026F3C (C: its .rodata)
+data   0x0804EBEC 0x0804EFB8
 data   0x0804EFB8 0x0804F01C          # switch table of sub_08027C80 (C: its .rodata)
 data   0x0804F01C 0x0804F07C          # switch table of sub_08027F08 (C: its .rodata)
 data   0x0804F07C 0x0804F0BC
