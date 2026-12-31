@@ -1259,6 +1259,7 @@ src/auto/sub_08026EBC.c sub_08026EBC
 src/auto/sub_08026F3C.c sub_08026F3C
 src/auto/sub_08027064.c sub_08027064
 src/auto/sub_0802716C.c sub_0802716C
+src/auto/sub_0802720C.c sub_0802720C
 src/auto/sub_080273E0.c sub_080273E0
 src/auto/sub_08027450.c sub_08027450
 src/auto/sub_080274E8.c sub_080274E8
