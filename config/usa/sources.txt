@@ -600,6 +600,7 @@ src/auto/sub_08012B60.c sub_08012B60
 src/auto/sub_08012B88.c sub_08012B88
 src/auto/sub_08012BDC.c sub_08012BDC
 src/auto/sub_08012C28.c sub_08012C28
+src/auto/sub_08012C60.c sub_08012C60
 src/auto/sub_08012CC4.c sub_08012CC4
 src/auto/sub_08012E18.c sub_08012E18
 src/auto/sub_08012E38.c sub_08012E38
