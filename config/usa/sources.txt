@@ -1174,6 +1174,7 @@ src/auto/sub_0802867C.c sub_0802867C
 src/auto/sub_08029128.c sub_08029128
 src/auto/sub_08029164.c sub_08029164
 src/auto/sub_08029308.c sub_08029308
+src/auto/sub_08029450.c sub_08029450
 src/auto/sub_0802949C.c sub_0802949C
 src/auto/sub_08029ACC.c sub_08029ACC
 src/auto/sub_08029C64.c sub_08029C64
