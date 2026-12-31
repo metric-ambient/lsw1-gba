@@ -139,6 +139,16 @@ These agbcc passes differ from older GCC sources, but no change both restores da
 - `loop.c`, `loop.h` and `unroll.c` of the trunk on 16 Jan 1999 (the loop thresholds use the same
   `n_non_fixed_regs` formula as egcs-1.1.2, and the Thumb `FIXED_REGISTERS` are unchanged) and `cse.c` of the
   trunk on 15 Oct 1998 and 16 Jan 1999 compile every matched function exactly as agbcc does; `cse.c` of 1 Aug 1998 changes 5 matched functions.
+- `gcse.c` `compute_local_properties` starts TRANSP with all ones even for copy propagation (`setp`), so
+  every assignment counts as altered in every block. The FSF fix (Bernd Schmidt, gcc-patches, 16 Apr 1999,
+  in gcc-2.95) clears it instead when `setp`. The bug came with the function itself, which replaced
+  `compute_cprop_local_properties` (still separate and correct in egcs-1.1.2) in the Cygnus change of Sun Feb 22
+  1998 (Jeffrey A Law, `gcc_arm/ChangeLog.Cygnus`). No later Cygnus entry touches it, so the game's compiler,
+  which has later Cygnus code such as `merge_blocks` (May 1998), most likely had the bug. The fix makes six
+  unmatched functions match but changes ten matched ones.
+- `combine.c` `get_last_value` falls back to the previous insn when the last set of a register comes after
+  `subst_low_cuid`. egcs-1.1.2 and the trunk through July 1999 have this fallback; it was removed on the gcc-2.95
+  branch on Mon Oct 18 1999 (Jeffrey A Law, gcc-2.95.3 `ChangeLog`), after the game's compiler.
 
 ## Probes
 
