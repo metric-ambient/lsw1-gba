@@ -1,0 +1,30 @@
+Inferred from ROM evidence; no older GCC or Cygnus source shows this rule. Applied after
+tools/agbcc-inferred-merge.patch by tools/setup_agbcc.sh.
+
+Rule: flow.c merge_blocks (CYGNUS LOCAL) does not move a successor block whose last insn falls through
+into an insn that is neither a BARRIER nor a CODE_LABEL (a block that ends without a jump and is not
+followed by a labelled block).
+
+Evidence: with this rule sub_08028448 compiles to the original bytes,
+while all functions in config/usa/sources.txt still match; without it agbcc moves that block up and the
+size differs from the ROM. Details: docs/compiler.md.
+Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0).
+
+--- a/gcc/flow.c
++++ b/gcc/flow.c
+@@ -3964,6 +3964,15 @@
+ 	    continue;
+ 	}
+ 
++      /* Leave SUCC_BB where it is when it falls through into an insn
++	 that does not start a block with a label.  */
++      {
++	rtx next = next_nonnote_insn (BLOCK_END (succ_bb));
++
++	if (next && GET_CODE (next) != BARRIER && GET_CODE (next) != CODE_LABEL)
++	  continue;
++      }
++
+       /* If BB is not already in a chain, then it becomes a chain
+ 	 header.  */
+       if (!TEST_BIT (trailers, bb))

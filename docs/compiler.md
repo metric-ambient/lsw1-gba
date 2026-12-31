@@ -107,6 +107,12 @@ that agbcc makes and the game keeps moves an if block or a case body (`sub_0801E
 `sub_08032C94`, `sub_08032090`, `sub_0803235C`, `sub_08031B84`, `sub_0803277C`, `sub_0801AEB4`). With the
 rule, all functions in `config/usa/sources.txt` still match, and those seven compile to the original bytes.
 
+## Inferred merge_blocks rule for fall-through blocks (no older source)
+
+`tools/agbcc-inferred-merge-needlabel.patch`, applied after `tools/agbcc-inferred-merge.patch`, is also
+inferred from the ROM alone. `merge_blocks` does not move a successor block whose last insn falls through
+into an insn that is neither a barrier nor a code label. With it, `sub_08028448` compiles to the original bytes, and all functions in `config/usa/sources.txt` still match.
+
 ## Checked, not changed
 
 These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:

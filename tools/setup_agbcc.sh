@@ -1,11 +1,13 @@
 #!/bin/sh
 # Builds agbcc (pret's open-source GCC 2.9 for Thumb) natively and installs it into tools/agbcc/{bin,include,lib}.
-# Clones pret/agbcc at a pinned commit into tools/agbcc/src (git-ignored) and applies three patches:
+# Clones pret/agbcc at a pinned commit into tools/agbcc/src (git-ignored) and applies four patches:
 #   tools/agbcc-tpcs-frame.patch        restores -mtpcs-frame / -mtpcs-leaf-frame (pret removed them in d28ac43)
 #   tools/agbcc-original-codegen.patch  egcs/gcc-2.95 GCSE memory handling, jump tables in .rodata,
 #                                       BASE_REG_CLASS for every address reload and egcs-1.1.2 giv combination
 #   tools/agbcc-inferred-merge.patch    merge_blocks keeps a switch default in place (inferred from the ROM,
 #                                       no older source)
+#   tools/agbcc-inferred-merge-needlabel.patch  merge_blocks keeps a block that falls into an unlabelled
+#                                       insn in place (inferred from the ROM, no older source)
 # builds with the upstream build.sh and checks each patch's effect. Why: docs/compiler.md.
 # Needs: git, make, a host C compiler, arm-none-eabi-as and arm-none-eabi-ar (Homebrew arm-none-eabi-binutils).
 set -e
@@ -16,7 +18,7 @@ AGBCC_COMMIT=da598c1d918402c42c0c0d7128ba14567f3175e9
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 DEST=$REPO/tools/agbcc
 SRC=$DEST/src
-PATCHES="$REPO/tools/agbcc-tpcs-frame.patch $REPO/tools/agbcc-original-codegen.patch $REPO/tools/agbcc-inferred-merge.patch"
+PATCHES="$REPO/tools/agbcc-tpcs-frame.patch $REPO/tools/agbcc-original-codegen.patch $REPO/tools/agbcc-inferred-merge.patch $REPO/tools/agbcc-inferred-merge-needlabel.patch"
 
 for tool in git make cc arm-none-eabi-as arm-none-eabi-ar; do
 	command -v $tool >/dev/null 2>&1 || { echo "setup_agbcc: $tool not found in PATH" >&2; exit 1; }
@@ -31,12 +33,16 @@ if [ "$(git -C "$SRC" rev-parse HEAD)" != "$AGBCC_COMMIT" ]; then
 	git -C "$SRC" checkout --quiet "$AGBCC_COMMIT"
 fi
 
+# Patches touch the same functions, so an applied stack is taken off in reverse order before applying it again.
+REVERSED=
+for PATCH in $PATCHES; do REVERSED="$PATCH $REVERSED"; done
+if ! git -C "$SRC" diff --quiet; then
+	for PATCH in $REVERSED; do
+		git -C "$SRC" apply --reverse "$PATCH" || { echo "setup_agbcc: $SRC has changes other than $(basename "$PATCH")" >&2; exit 1; }
+	done
+fi
 for PATCH in $PATCHES; do
-	if git -C "$SRC" apply --reverse --check "$PATCH" 2>/dev/null; then
-		echo "setup_agbcc: $(basename "$PATCH") already applied"
-	else
-		git -C "$SRC" apply "$PATCH"
-	fi
+	git -C "$SRC" apply "$PATCH"
 done
 
 echo "setup_agbcc: building (log: $DEST/build.log)"
