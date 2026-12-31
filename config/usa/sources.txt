@@ -1766,5 +1766,6 @@ src/auto/sub_08043454.c sub_08043454
 src/auto/sub_080435B4.c sub_080435B4
 src/auto/sub_08043664.c sub_08043664
 src/auto/sub_080436FC.c sub_080436FC
+src/auto/sub_08043778.c sub_08043778
 src/auto/sub_08043AE4.c sub_08043AE4
 src/auto/sub_08043BC8.c sub_08043BC8
