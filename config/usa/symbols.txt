@@ -166,6 +166,7 @@
 0x030049E8 data  gUnknown_030049E8
 0x030049EC data  gUnknown_030049EC
 0x030049F0 data  gUnknown_030049F0
+0x03004E08 data  gUnknown_03004E08
 0x03004E10 data  gUnknown_03004E10
 0x03004E24 data  gUnknown_03004E24
 0x03004E34 data  gUnknown_03004E34
