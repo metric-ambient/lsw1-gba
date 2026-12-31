@@ -411,6 +411,7 @@ src/auto/sub_0800D008.c sub_0800D008
 src/auto/sub_0800D044.c sub_0800D044
 src/auto/sub_0800D0A8.c sub_0800D0A8
 src/auto/sub_0800D0D0.c sub_0800D0D0
+src/auto/sub_0800D108.c sub_0800D108
 src/auto/sub_0800D140.c sub_0800D140
 src/auto/sub_0800D160.c sub_0800D160
 src/auto/sub_0800D1F4.c sub_0800D1F4
