@@ -1538,6 +1538,7 @@ src/auto/sub_08038574.c sub_08038574
 src/auto/sub_08038594.c sub_08038594
 src/auto/sub_08038738.c sub_08038738
 src/auto/sub_08038778.c sub_08038778
+src/auto/sub_080387C8.c sub_080387C8
 src/auto/sub_08038830.c sub_08038830
 src/auto/sub_080388A4.c sub_080388A4
 src/auto/sub_08038A74.c sub_08038A74
