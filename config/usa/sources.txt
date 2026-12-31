@@ -850,6 +850,7 @@ src/auto/sub_0801A05C.c sub_0801A05C
 src/auto/sub_0801A0B8.c sub_0801A0B8
 src/auto/sub_0801A340.c sub_0801A340
 src/auto/sub_0801A370.c sub_0801A370
+src/auto/sub_0801A554.c sub_0801A554
 src/auto/sub_0801A5A4.c sub_0801A5A4
 src/auto/sub_0801A83C.c sub_0801A83C
 src/auto/sub_0801A8C4.c sub_0801A8C4
