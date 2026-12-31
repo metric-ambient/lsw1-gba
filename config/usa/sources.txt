@@ -1020,6 +1020,7 @@ src/auto/sub_0801F8BC.c sub_0801F8BC
 src/auto/sub_0801F9E4.c sub_0801F9E4
 src/auto/sub_0801FAA8.c sub_0801FAA8
 src/auto/sub_0801FB00.c sub_0801FB00
+src/auto/sub_0801FC1C.c sub_0801FC1C
 src/auto/sub_0801FD10.c sub_0801FD10
 src/auto/sub_0801FEF8.c sub_0801FEF8
 src/auto/sub_080201D4.c sub_080201D4
