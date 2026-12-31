@@ -333,6 +333,7 @@ src/auto/sub_0800AB9C.c sub_0800AB9C
 src/auto/sub_0800ABE0.c sub_0800ABE0
 src/auto/sub_0800AC6C.c sub_0800AC6C
 src/auto/sub_0800AD30.c sub_0800AD30
+src/auto/sub_0800AD94.c sub_0800AD94
 src/auto/sub_0800AF10.c sub_0800AF10
 src/auto/sub_0800AF80.c sub_0800AF80
 src/auto/sub_0800AFCC.c sub_0800AFCC
