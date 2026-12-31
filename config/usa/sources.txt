@@ -201,6 +201,7 @@ src/auto/sub_08006988.c sub_08006988
 src/auto/sub_080069E8.c sub_080069E8
 src/auto/sub_08006A58.c sub_08006A58
 src/auto/sub_08006AA4.c sub_08006AA4
+src/auto/sub_08006AF0.c sub_08006AF0
 src/auto/sub_08006B54.c sub_08006B54
 src/auto/sub_08006BA4.c sub_08006BA4
 src/auto/sub_08006C38.c sub_08006C38
