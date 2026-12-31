@@ -21,6 +21,9 @@ includes. ROM bytes never appear in sources as numbers or arrays.
   compare, always-true test) is first tried as a `static inline` helper; if it must stay, the line carries
   `// FAKE: <reason>`.
 - `volatile` is a last resort: a local cast, never a struct field or global, marked `// FAKE: <reason>`.
+- Exception: state that an interrupt handler also changes is declared `volatile`, because the original reads it
+  that way. Byte 6 of `gUnknown_03006690` is such a flag: `VBlankIntr` reads and clears its bits, and every
+  access in the ROM, the handler's included, reloads the byte (`ldrb` before each use, also inside `&=`).
 
 The FAKE ledger is `grep -rn "// FAKE:" src`.
 
