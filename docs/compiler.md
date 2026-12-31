@@ -171,6 +171,12 @@ These agbcc passes differ from older GCC sources, but no change both restores da
 - `combine.c` `get_last_value` falls back to the previous insn when the last set of a register comes after
   `subst_low_cuid`. egcs-1.1.2 and the trunk through July 1999 have this fallback; it was removed on the gcc-2.95
   branch on Mon Oct 18 1999 (Jeffrey A Law, gcc-2.95.3 `ChangeLog`), after the game's compiler.
+- `local-alloc.c` `update_equiv_regs` doubles `REG_LIVE_LENGTH` for every set that records an equivalence,
+  and keeps the doubling when a later set cancels it (`no_equiv`). The trunk from 11 Nov 1998 to 16 Jan 1999,
+  egcs-1.1.2 and gcc-2.95.3 all do this. Undoing the doubling when the equivalence is cancelled changes 91
+  matched functions (30 of them have exactly one such register, a user variable set to a constant and then to
+  something else). Doubling at most once changes 5, among them `sub_08011958` and `sub_08011AD4`, whose
+  variable is set twice to 0x100 before another value.
 
 ## Probes
 
