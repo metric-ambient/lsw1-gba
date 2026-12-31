@@ -1,0 +1,30 @@
+Inferred from ROM evidence; no older GCC or Cygnus source shows this rule. Applied after
+tools/agbcc-inferred-merge-needlabel.patch by tools/setup_agbcc.sh.
+
+Rule: flow.c merge_blocks (CYGNUS LOCAL) does not move a successor block that comes before its
+predecessor in the insn chain (a move down the chain) when the successor's last insn is not a
+JUMP_INSN, so that it falls through into the block after it.
+
+Evidence: with this rule sub_08028EC4 compiles to the original bytes whether its rank loop is written as a for,
+a do-while or a goto loop, while all functions in config/usa/sources.txt still
+match. Without it agbcc moves the loop increment block of that function after the block that sets the
+rank, and the code differs from the ROM. The merges that the game keeps all differ from this one:
+sub_0801E96C and sub_08035F88 move a later block up, and sub_08018198 moves an earlier block that ends
+with a conditional jump. Details: docs/compiler.md.
+Licence: GPL-2.0-or-later, like agbcc/GCC (not the repo's CC0).
+
+--- a/gcc/flow.c
++++ b/gcc/flow.c
+@@ -3973,6 +3973,12 @@
+ 	  continue;
+       }
+ 
++      /* Leave SUCC_BB where it is when it comes before BB in the insn
++	 chain and does not end with a jump, so that it falls through into
++	 the block after it.  */
++      if (succ_bb < bb && GET_CODE (BLOCK_END (succ_bb)) != JUMP_INSN)
++	continue;
++
+       /* If BB is not already in a chain, then it becomes a chain
+ 	 header.  */
+       if (!TEST_BIT (trailers, bb))

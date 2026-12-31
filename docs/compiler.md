@@ -135,6 +135,25 @@ functions in `config/usa/sources.txt` still match and those five compile to the 
 that instead blocks propagation into and inside loops fits that function but changes `sub_08002A80` and
 `sub_08033874`.
 
+## Inferred merge_blocks rule for backward moves (no older source)
+
+`tools/agbcc-inferred-merge-backward.patch`, applied after `tools/agbcc-inferred-cprop.patch`, is inferred
+from the ROM alone. `merge_blocks` does not move a successor block that comes before its predecessor in the
+insn chain when the successor's last insn is not a jump, so that it falls through into the block after it.
+In `sub_08028EC4`, agbcc moves the increment block of the rank loop (`i++`, which falls into the loop test)
+down after the block that sets the rank, at the merge after the first jump pass or, if that one is skipped,
+at the merge after the CSE jump pass; the game keeps the block in place. The merges that the game keeps
+differ from this one: `sub_0801E96C` and `sub_08035F88` move a later block up, and `sub_08018198` moves an
+earlier block that ends with a conditional jump. With the rule, all functions in `config/usa/sources.txt`
+still match, and `sub_08028EC4` compiles to the original bytes whether its loop is written as a `for`, a `do`-`while`
+or a `goto` loop. A rule on the loop continue note alone fits only the `for` forms.
+
+History checked: `gcc_arm/ChangeLog.Cygnus` adds `merge_blocks` at both of these call sites at once (Thu May
+28 1998, Jeffrey A Law: "Call merge_blocks after each jump optimization pass, except for the last one"),
+limits it to `-O2` (Tue Jun 2 1998) and puts `delete_null_pointer_checks` next to it (Mon Oct 19 1998). The
+FSF releases (egcs-1.1.2, gcc-2.95.3) have no `merge_blocks`. No source shows a compiler with `merge_blocks`
+but without these two calls, and skipping both changes `sub_0801E96C` and `sub_08035F88`.
+
 ## Checked, not changed
 
 These agbcc passes differ from older GCC sources, but no change both restores dated older code and keeps every matched function matching:

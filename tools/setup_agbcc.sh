@@ -1,6 +1,6 @@
 #!/bin/sh
 # Builds agbcc (pret's open-source GCC 2.9 for Thumb) natively and installs it into tools/agbcc/{bin,include,lib}.
-# Clones pret/agbcc at a pinned commit into tools/agbcc/src (git-ignored) and applies six patches:
+# Clones pret/agbcc at a pinned commit into tools/agbcc/src (git-ignored) and applies seven patches:
 #   tools/agbcc-tpcs-frame.patch        restores -mtpcs-frame / -mtpcs-leaf-frame (pret removed them in d28ac43)
 #   tools/agbcc-original-codegen.patch  egcs/gcc-2.95 GCSE memory handling, jump tables in .rodata,
 #                                       BASE_REG_CLASS for every address reload and egcs-1.1.2 giv combination
@@ -12,6 +12,8 @@
 #                                       gcc-2.95.3 (inferred from the ROM; later than the game's compiler)
 #   tools/agbcc-inferred-cprop.patch    cprop reaches past the next block only for PRE reaching registers
 #                                       (inferred from the ROM, no older source)
+#   tools/agbcc-inferred-merge-backward.patch  merge_blocks keeps an earlier block that does not end with a
+#                                       jump in place (inferred from the ROM, no older source)
 # builds with the upstream build.sh and checks each patch's effect. Why: docs/compiler.md.
 # Needs: git, make, a host C compiler, arm-none-eabi-as and arm-none-eabi-ar (Homebrew arm-none-eabi-binutils).
 set -e
@@ -22,7 +24,7 @@ AGBCC_COMMIT=da598c1d918402c42c0c0d7128ba14567f3175e9
 REPO=$(cd "$(dirname "$0")/.." && pwd)
 DEST=$REPO/tools/agbcc
 SRC=$DEST/src
-PATCHES="$REPO/tools/agbcc-tpcs-frame.patch $REPO/tools/agbcc-original-codegen.patch $REPO/tools/agbcc-inferred-merge.patch $REPO/tools/agbcc-inferred-merge-needlabel.patch $REPO/tools/agbcc-inferred-combine-lastvalue.patch $REPO/tools/agbcc-inferred-cprop.patch"
+PATCHES="$REPO/tools/agbcc-tpcs-frame.patch $REPO/tools/agbcc-original-codegen.patch $REPO/tools/agbcc-inferred-merge.patch $REPO/tools/agbcc-inferred-merge-needlabel.patch $REPO/tools/agbcc-inferred-combine-lastvalue.patch $REPO/tools/agbcc-inferred-cprop.patch $REPO/tools/agbcc-inferred-merge-backward.patch"
 
 for tool in git make cc arm-none-eabi-as arm-none-eabi-ar; do
 	command -v $tool >/dev/null 2>&1 || { echo "setup_agbcc: $tool not found in PATH" >&2; exit 1; }
@@ -84,4 +86,6 @@ $CC1 "$TMP/m.c" -o "$TMP/m.s"
 ! grep -q MODE_BASE_REG_CLASS "$SRC/gcc/thumb.h" || { echo "setup_agbcc: thumb.h still defines MODE_BASE_REG_CLASS" >&2; exit 1; }
 # Identical givs combine whatever their type.
 ! grep -q "But don't combine a DEST_REG giv" "$SRC/gcc/loop.c" || { echo "setup_agbcc: loop.c still refuses DEST_REG/DEST_ADDR giv combination" >&2; exit 1; }
+# merge_blocks does not move a block down the insn chain when it falls through into the next block.
+grep -q 'succ_bb < bb && GET_CODE (BLOCK_END (succ_bb)) != JUMP_INSN' "$SRC/gcc/flow.c" || { echo "setup_agbcc: flow.c lacks the backward merge rule" >&2; exit 1; }
 echo "setup_agbcc: OK ($DEST/bin: $(ls "$DEST/bin" | tr '\n' ' '))"
