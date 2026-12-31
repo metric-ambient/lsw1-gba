@@ -551,6 +551,7 @@ src/auto/sub_08011958.c sub_08011958
 src/auto/sub_08011AD4.c sub_08011AD4
 src/auto/sub_08011BB4.c sub_08011BB4
 src/auto/sub_08011C64.c sub_08011C64
+src/auto/sub_08011C8C.c sub_08011C8C
 src/auto/sub_08011CD8.c sub_08011CD8
 src/auto/sub_08011D10.c sub_08011D10
 src/auto/ReadKeys.c ReadKeys
