@@ -641,6 +641,7 @@ src/auto/sub_080136AC.c sub_080136AC
 src/auto/sub_080136EC.c sub_080136EC
 src/auto/sub_080137A0.c sub_080137A0
 src/auto/MemCopy.c MemCopy
+src/auto/sub_080138B4.c sub_080138B4
 src/auto/sub_0801395C.c sub_0801395C
 src/auto/sub_080139C4.c sub_080139C4
 src/auto/sub_080139FC.c sub_080139FC
