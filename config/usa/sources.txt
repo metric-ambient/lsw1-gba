@@ -856,6 +856,7 @@ src/auto/sub_08018670.c sub_08018670
 src/auto/sub_080186A8.c sub_080186A8
 src/auto/sub_080186F0.c sub_080186F0
 src/auto/sub_08018730.c sub_08018730
+src/auto/sub_08018760.c sub_08018760
 src/auto/sub_080187F8.c sub_080187F8
 src/auto/sub_08018840.c sub_08018840
 src/auto/sub_08018888.c sub_08018888
