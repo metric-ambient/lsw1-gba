@@ -85,6 +85,7 @@
 0x03002C50 data  gUnknown_03002C50
 0x03002C54 data  gUnknown_03002C54
 0x03002D12 data  gUnknown_03002D12
+0x03002DE8 data  gUnknown_03002DE8
 0x03002DEC data  gUnknown_03002DEC
 0x03002E14 data  gUnknown_03002E14
 0x03002E68 data  gUnknown_03002E68
@@ -133,6 +134,8 @@
 0x030034A8 data  gIntrTable
 0x030034DC data  gIntrMainBuf
 0x0300366C data  gIntrFlags
+0x03003670 data  gUnknown_03003670
+0x03003674 data  gUnknown_03003674
 0x03003678 data  gUnknown_03003678
 0x0300367C data  gUnknown_0300367C
 0x03003688 data  gUnknown_03003688
@@ -274,6 +277,7 @@
 0x03007420 data  gUnknown_03007420
 0x03007440 data  gUnknown_03007440
 0x03007460 data  gUnknown_03007460
+0x03007FF8 data  gUnknown_03007FF8
 0x03007FFC data  gIntrVector
 0x04000048 data  gUnknown_04000048
 0x0400004A data  gUnknown_0400004A

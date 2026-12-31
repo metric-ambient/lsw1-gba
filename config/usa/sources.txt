@@ -626,6 +626,7 @@ src/auto/sub_080125F8.c sub_080125F8
 src/auto/sub_0801262C.c sub_0801262C
 src/auto/DisableVCountIntr.c DisableVCountIntr
 src/auto/sub_080126B4.c sub_080126B4
+src/auto/VBlankIntr.c VBlankIntr
 src/auto/HBlankIntr.c HBlankIntr
 src/auto/VCountIntr.c VCountIntr
 src/auto/Timer0Intr.c Timer0Intr
