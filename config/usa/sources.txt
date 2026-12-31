@@ -1149,6 +1149,7 @@ src/auto/sub_080261D0.c sub_080261D0
 src/auto/sub_0802626C.c sub_0802626C
 src/auto/sub_080262D4.c sub_080262D4
 src/auto/sub_0802658C.c sub_0802658C
+src/auto/sub_08026634.c sub_08026634
 src/auto/sub_0802670C.c sub_0802670C
 src/auto/sub_080267B0.c sub_080267B0
 src/auto/sub_08026EBC.c sub_08026EBC
