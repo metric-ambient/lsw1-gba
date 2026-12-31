@@ -1427,6 +1427,7 @@ src/auto/sub_08034930.c sub_08034930
 src/auto/sub_08034970.c sub_08034970
 src/auto/sub_080349E4.c sub_080349E4
 src/auto/sub_08034A34.c sub_08034A34
+src/auto/sub_08034A84.c sub_08034A84
 src/auto/sub_08034B1C.c sub_08034B1C
 src/auto/sub_08034C18.c sub_08034C18
 src/auto/sub_08034C7C.c sub_08034C7C
