@@ -1,0 +1,15 @@
+#include "functions.h"
+#include "globals.h"
+
+extern unsigned int *gUnknown_03004E58;
+extern unsigned char gUnknown_03004E10;
+
+void sub_0801AA00(unsigned int *arg0)
+{
+    unsigned int *p;
+
+    gUnknown_03004E58 = p = (unsigned int *)sub_08013538(sub_0800DF9C(arg0));
+    gUnknown_03004E34[1] = (unsigned int)p + 4;
+    sub_0800DFFC(arg0, p);
+    gUnknown_03004E10 &= 0xFA;
+}
