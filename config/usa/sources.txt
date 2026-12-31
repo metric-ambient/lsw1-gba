@@ -223,6 +223,7 @@ src/auto/sub_080073A0.c sub_080073A0
 src/auto/sub_080073DC.c sub_080073DC
 src/auto/sub_0800741C.c sub_0800741C
 src/auto/sub_08007468.c sub_08007468
+src/auto/sub_080074B4.c sub_080074B4
 src/auto/sub_08007528.c sub_08007528
 src/auto/sub_08007668.c sub_08007668
 src/auto/sub_08007698.c sub_08007698
