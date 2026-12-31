@@ -607,6 +607,7 @@ src/auto/AgbMain.c AgbMain
 src/auto/sub_08012E18.c sub_08012E18
 src/auto/sub_08012E38.c sub_08012E38
 src/auto/sub_08012E64.c sub_08012E64
+src/auto/sub_08012E94.c sub_08012E94
 src/auto/sub_08012EC8.c sub_08012EC8
 src/auto/sub_08012EF0.c sub_08012EF0
 src/auto/sub_08012F1C.c sub_08012F1C
