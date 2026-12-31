@@ -1759,6 +1759,7 @@ src/auto/sub_08042FCC.c sub_08042FCC
 src/auto/sub_08042FF4.c sub_08042FF4
 src/auto/sub_08043014.c sub_08043014
 src/auto/sub_080431E4.c sub_080431E4
+src/auto/sub_08043254.c sub_08043254
 src/auto/sub_080433C4.c sub_080433C4
 src/auto/sub_08043454.c sub_08043454
 src/auto/sub_08043664.c sub_08043664
