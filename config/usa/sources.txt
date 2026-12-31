@@ -576,6 +576,7 @@ src/auto/sub_08012390.c sub_08012390
 src/auto/sub_080123E8.c sub_080123E8
 src/auto/InitIntrHandlers.c InitIntrHandlers
 src/auto/sub_080124A0.c sub_080124A0
+src/auto/sub_080124CC.c sub_080124CC
 src/auto/sub_08012500.c sub_08012500
 src/auto/sub_08012544.c sub_08012544
 src/auto/sub_08012570.c sub_08012570
