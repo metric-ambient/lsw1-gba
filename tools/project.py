@@ -197,6 +197,69 @@ def rom_bytes(addr: int, size: int) -> bytes:
         return fh.read(size)
 
 
+# -- labels and switch tables in the generated asm (tools/disasm.py emit)
+
+def exported_labels(asm: Path) -> list:
+    """Labels an asm file makes global: its functions and every label another file refers to."""
+    return [line.split()[1] for line in Path(asm).read_text().splitlines()
+            if line.startswith('\t.global ') or line.startswith('\tthumb_func_start ')
+            or line.startswith('\tarm_func_start ')]
+
+
+def case_labels(name: str) -> set:
+    """Labels of asm/code/<name>.s that other files use, other than the function and its Thumb alias: the case
+    labels its switch tables in ROM data point at."""
+    addr = symbol_by_name(name)[0]
+    return {lab for lab in exported_labels(ASM / 'code' / f'{name}.s') if lab not in (name, f'_{addr:08X}')}
+
+
+def data_tables(asm: Path) -> tuple:
+    """([(label, address, words)], whole) for a data file of tools/disasm.py: every label followed directly by
+    `.4byte` words (a switch table, one case label per word), and whether the file holds nothing else."""
+    blocks, whole, cur = [], True, None
+    for line in Path(asm).read_text().splitlines():
+        m = re.fullmatch(r'([A-Za-z_.$][\w.$]*): @ 0x([0-9A-Fa-f]{8})', line)
+        if m:
+            cur = (m.group(1), int(m.group(2), 16), [])
+            blocks.append(cur)
+        elif line.startswith('\t.4byte ') and cur is not None:
+            cur[2].append(line.split(None, 1)[1])
+        elif line.startswith('\t.incbin ') or line.startswith('\t.4byte '):
+            whole, cur = False, None
+    if any(not words for _label, _addr, words in blocks):
+        whole = False
+    return [b for b in blocks if b[2]], whole
+
+
+def switch_tables(names: list) -> list:
+    """[(data file, label, address, words)] in ROM order: the switch tables in ROM data (asm/data/) that point at
+    case labels of the functions `names`."""
+    cases = set().union(*(case_labels(n) for n in names))
+    out = []
+    if not cases:
+        return out
+    for line in MANIFEST.read_text().splitlines():
+        f = line.split(None, 1)
+        if len(f) == 2 and f[1].startswith('data/'):
+            blocks, _whole = data_tables(ASM / f[1])
+            out += [(f[1], label, addr, words) for label, addr, words in blocks if cases & set(words)]
+    return out
+
+
+def label_users(labels: set, paths: list) -> dict:
+    """{label: [files]} for the files among `paths` that mention one of `labels` as a whole symbol."""
+    out = {}
+    if not labels:
+        return out
+    rx = re.compile(r'(?<![\w.$])(' + '|'.join(map(re.escape, sorted(labels))) + r')(?![\w.$])')
+    for p in paths:
+        for m in rx.finditer(Path(p).read_text()):
+            users = out.setdefault(m.group(1), [])
+            if p not in users:
+                users.append(p)
+    return out
+
+
 # -- compiling one C file the way the build does
 
 # Appended to agbcc's output before assembling. agbcc pads between the functions of one file with `.align 2, 0`

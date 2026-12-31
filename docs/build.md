@@ -50,6 +50,17 @@ functions' `asm/code/<name>.s` from the link and links the C object at the first
   as `data`, and configure.py defines it in the generated `build/usa/c_symbols.ld`, with the Thumb aliases
   `_XXXXXXXX` that other asm files use for the swapped function. `disasm.py discover` rewrites symbols.txt, so
   re-add those lines after a rediscover.
+- Switch tables: agbcc puts a `switch` jump table in `.rodata` (docs/compiler.md), and the ROM has it in the data
+  region far after the code. The asm's case labels are exported for that table (`.4byte _XXXXXXXX` in
+  `asm/data/`). configure.py lets such a function move to C when every file that uses its case labels is a data
+  file holding only its tables. Those files leave the link and the C object's `.rodata` takes the first one's
+  place; several tables of one C file must be adjacent. So each table needs a `data` region of its own in
+  `config/usa/layout.txt` (split the surrounding region at the table's start and end; the table address is the
+  pool word before the `mov pc`, and it holds `cmp` bound + 1 words). configure.py names the table to
+  split when one is missing, and refuses a function whose case or table labels any other linked file uses.
+  `build/usa/rom_order.ld` (generated, INCLUDEd by `config/usa/ld_script.ld`) lists every ROM input section in
+  ROM order, `.text` of each object and `.rodata` of each such C object; a section left out would be caught by the
+  empty `.unplaced` assertion. The asm-only build links the same bytes as before.
 - `python tools/match.py check <name>` diffs one C function against the ROM. `python tools/match.py verify`
   builds, runs `tools/verify.py` and the source policy, and is the only proof. The judge
   (`tools/judge.py`) masks relocated halfwords (calls, pool words). The workspace `diffcore.py` (referents) and
@@ -59,7 +70,8 @@ functions' `asm/code/<name>.s` from the link and links the C object at the first
 
 `tools/configure.py` also writes `objdiff.json` (git-ignored): one unit per `asm/code/` function, category `game`
 or `lib`. The target is the function's asm object; a function in `sources.txt` also gets its C object as the base
-and `complete: true`. `ninja report` assembles the target objects the ROM no longer links and runs
+and `complete: true`. For a C function with switch tables the target is `build/usa/obj/objdiff/<name>.o`, its asm
+file followed by its table data files moved to `.rodata`, so that both objects have the same sections. `ninja report` assembles the target objects the ROM no longer links and runs
 [objdiff-cli](https://github.com/encounter/objdiff) (`./objdiff-cli` in the repo root, git-ignored; or
 `configure.py --objdiff <path>`). It writes `build/usa/report.json` and `progress/report.json.gz`.
 
