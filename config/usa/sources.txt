@@ -45,6 +45,7 @@ src/auto/sub_08000E54.c sub_08000E54
 src/auto/sub_08000EAC.c sub_08000EAC
 src/auto/sub_08000EEC.c sub_08000EEC
 src/auto/sub_08000F24.c sub_08000F24
+src/auto/sub_08000F50.c sub_08000F50
 src/auto/sub_08000F78.c sub_08000F78
 src/auto/sub_08000FA4.c sub_08000FA4
 src/auto/sub_08000FF4.c sub_08000FF4
