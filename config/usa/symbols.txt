@@ -179,6 +179,7 @@
 0x03004E6C data  gUnknown_03004E6C
 0x03004E70 data  gUnknown_03004E70
 0x03004E74 data  gUnknown_03004E74
+0x03004E88 data  gUnknown_03004E88
 0x03004E90 data  gUnknown_03004E90
 0x03005E90 data  gUnknown_03005E90
 0x03006690 data  gUnknown_03006690
