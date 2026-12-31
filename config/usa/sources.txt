@@ -526,6 +526,7 @@ src/auto/sub_08010D60.c sub_08010D60
 src/auto/sub_08010E30.c sub_08010E30
 src/auto/sub_08010E58.c sub_08010E58
 src/auto/sub_08010EC4.c sub_08010EC4
+src/auto/sub_08010F28.c sub_08010F28
 src/auto/sub_08010FC8.c sub_08010FC8
 src/auto/sub_08011008.c sub_08011008
 src/auto/sub_08011050.c sub_08011050
