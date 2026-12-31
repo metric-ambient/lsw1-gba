@@ -1252,6 +1252,7 @@ src/auto/sub_08029128.c sub_08029128
 src/auto/sub_08029164.c sub_08029164
 src/auto/sub_08029240.c sub_08029240
 src/auto/sub_08029308.c sub_08029308
+src/auto/sub_08029330.c sub_08029330
 src/auto/sub_08029450.c sub_08029450
 src/auto/sub_0802949C.c sub_0802949C
 src/auto/sub_080294FC.c sub_080294FC
