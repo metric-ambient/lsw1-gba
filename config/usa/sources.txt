@@ -858,6 +858,7 @@ src/auto/sub_0801A72C.c sub_0801A72C
 src/auto/sub_0801A768.c sub_0801A768
 src/auto/sub_0801A800.c sub_0801A800
 src/auto/sub_0801A83C.c sub_0801A83C
+src/auto/sub_0801A880.c sub_0801A880
 src/auto/sub_0801A8C4.c sub_0801A8C4
 src/auto/sub_0801A934.c sub_0801A934
 src/auto/sub_0801AA54.c sub_0801AA54
