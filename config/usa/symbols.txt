@@ -120,6 +120,10 @@
 0x030033EC data  gUnknown_030033EC
 0x030033F0 data  gUnknown_030033F0
 0x0300340C data  gUnknown_0300340C
+0x03003410 data  gUnknown_03003410
+0x03003414 data  gUnknown_03003414
+0x03003418 data  gUnknown_03003418
+0x0300341C data  gUnknown_0300341C
 0x03003424 data  gUnknown_03003424
 0x03003428 data  gUnknown_03003428
 0x0300342C data  gUnknown_0300342C
