@@ -285,6 +285,7 @@ src/auto/sub_08009F98.c sub_08009F98
 src/auto/sub_08009FE8.c sub_08009FE8
 src/auto/sub_0800A040.c sub_0800A040
 src/auto/sub_0800A074.c sub_0800A074
+src/auto/sub_0800A09C.c sub_0800A09C
 src/auto/sub_0800A160.c sub_0800A160
 src/auto/sub_0800A1A8.c sub_0800A1A8
 src/auto/sub_0800A200.c sub_0800A200
