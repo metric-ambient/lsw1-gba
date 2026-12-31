@@ -395,6 +395,7 @@ src/auto/sub_0800CC64.c sub_0800CC64
 src/auto/sub_0800CC94.c sub_0800CC94
 src/auto/sub_0800CCC8.c sub_0800CCC8
 src/auto/sub_0800CD20.c sub_0800CD20
+src/auto/sub_0800CD70.c sub_0800CD70
 src/auto/sub_0800CDAC.c sub_0800CDAC
 src/auto/sub_0800CDD4.c sub_0800CDD4
 src/auto/sub_0800CE3C.c sub_0800CE3C
